@@ -2,10 +2,12 @@
     "$schema": "https://www.schemastore.org/package.json",
     "private": true,
     "type": "module",
+    "packageManager": "npm@12.2.2",
     "scripts": {
         "build": "vp build",
         "dev": "vp dev",
         "check": "vp check",
+        "migrate": "vp migrate && vp install",
         "check:fix": "vp check --fix",
         "types:check": "vp check"
     },
@@ -15,7 +17,7 @@
         "laravel-vite-plugin": "^3.1",
         "material-icons": "^1.13.14",
         "tailwindcss": "^4.1.1",
-        "vite": "^8.4.0"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
     },
     "devDependencies": {
         "@types/node": "^26.6.11",
@@ -29,5 +31,8 @@
         "@rollup/rollup-linux-x64-gnu": "4.69.0",
         "@tailwindcss/oxide-linux-x64-gnu": "^4.0.1",
         "lightningcss-linux-x64-gnu": "^1.29.1"
+    },
+    "overrides": {
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
     }
 }
