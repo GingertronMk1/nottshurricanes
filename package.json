@@ -2,7 +2,6 @@
     "$schema": "https://www.schemastore.org/package.json",
     "private": true,
     "type": "module",
-    "packageManager": "npm@12.2.2",
     "scripts": {
         "build": "vp build",
         "dev": "vp dev",
@@ -34,5 +33,6 @@
     },
     "overrides": {
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
-    }
+    },
+    "packageManager": "npm@12.2.2"
 }
