@@ -57,8 +57,8 @@
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:px-8">
             <a href="{{ route('home') }}" wire:navigate class="group flex items-center gap-3">
                 <img
-                    src="{{ Vite::asset('resources/images/club_logo.jpg') }}"
-                    alt="Nottinghamshire Hurricanes crest"
+                    src="{{ $pageImages->url(\App\Enums\PageImageSlot::ClubLogo) }}"
+                    alt="{{ $pageImages->alt(\App\Enums\PageImageSlot::ClubLogo) }}"
                     class="h-11 w-11 shrink-0 object-cover ring-1 ring-white/20 sm:h-12 sm:w-12"
                 />
                 <span class="font-hurricanes-header group-hover:text-hurricanes-purple-light text-2xl leading-none tracking-wide text-white transition-colors sm:text-3xl">

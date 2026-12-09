@@ -4,6 +4,7 @@
     <x-page-banner
         title="Our Committee"
         subtitle="The volunteers who run the Nottinghamshire Hurricanes on and off the pitch."
+        :banner-slot="\App\Enums\PageImageSlot::CommitteeBanner"
     />
 
     <section class="mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
@@ -15,7 +16,7 @@
                     <article class="flex flex-col">
                         <div class="bg-hurricanes-black relative overflow-hidden">
                             <img
-                                src="{{ $member->profile_picture_url ?? Vite::asset('resources/images/club_logo.jpg') }}"
+                                src="{{ $member->profile_picture_url ?? $pageImages->url(\App\Enums\PageImageSlot::ClubLogo) }}"
                                 alt="{{ $member->name }}"
                                 class="aspect-square w-full object-cover"
                             />

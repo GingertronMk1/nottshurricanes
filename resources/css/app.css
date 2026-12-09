@@ -69,11 +69,11 @@ h6 {
     }
 
     a {
-        @apply text-hurricanes-purple underline underline-offset-4 hover:text-hurricanes-purple-dark dark:text-hurricanes-purple-light;
+        @apply text-hurricanes-purple hover:text-hurricanes-purple-dark dark:text-hurricanes-purple-light underline underline-offset-4;
     }
 
     blockquote {
-        @apply border-l-4 border-hurricanes-purple pl-4 italic text-neutral-700 dark:text-neutral-300;
+        @apply border-hurricanes-purple border-l-4 pl-4 text-neutral-700 italic dark:text-neutral-300;
     }
 
     hr {
