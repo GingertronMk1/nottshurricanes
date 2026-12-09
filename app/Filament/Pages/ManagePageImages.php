@@ -48,14 +48,18 @@ class ManagePageImages extends Page
 
         foreach (PageImageSlot::grouped() as $group => $slots) {
             $grouped[$group] = array_map(
-                static fn (PageImageSlot $slot): array => [
-                    'slot' => $slot->value,
-                    'label' => $slot->label(),
-                    'description' => $slot->description(),
-                    'preview_url' => $pageImageService->previewUrl($slot),
-                    'alt' => $pageImageService->alt($slot),
-                    'is_custom' => $pageImageService->hasOverride($slot),
-                ],
+                static function (PageImageSlot $slot) use ($pageImageService): array {
+                    $pageImage = $pageImageService->get($slot);
+
+                    return [
+                        'slot' => $slot->value,
+                        'label' => $slot->label(),
+                        'description' => $slot->description(),
+                        'preview_url' => $pageImage?->file()?->previewUrl(),
+                        'alt' => $pageImageService->alt($slot),
+                        'is_custom' => $pageImage !== null,
+                    ];
+                },
                 $slots,
             );
         }
@@ -84,9 +88,11 @@ class ManagePageImages extends Page
                     return [];
                 }
 
+                $pageImage = $pageImageService->get($slot);
+
                 return [
-                    'existing_image' => $pageImageService->imagePath($slot),
-                    'alt_text' => $pageImageService->customAlt($slot),
+                    'existing_image' => $pageImage?->image_path,
+                    'alt_text' => $pageImage?->alt_text,
                 ];
             })
             ->schema([
@@ -130,7 +136,7 @@ class ManagePageImages extends Page
                 $existingImage = $data['existing_image'] ?? null;
                 $altText = is_string($data['alt_text'] ?? null) ? $data['alt_text'] : null;
 
-                $imagePath = $pageImageService->imagePath($slot);
+                $imagePath = $pageImageService->get($slot)?->image_path;
 
                 if ($uploadedImage instanceof UploadedFile) {
                     $imagePath = $fileUploadService->uploadPhoto($uploadedImage);

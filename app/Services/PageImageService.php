@@ -4,92 +4,53 @@ namespace App\Services;
 
 use App\Enums\PageImageSlot;
 use App\Models\PageImage;
+use App\Support\StoredFile;
 use Illuminate\Support\Facades\Cache;
 
 class PageImageService
 {
-    private const string CACHE_KEY = 'page_images';
+    /**
+     * Retrieve the configured PageImage record for a specific slot.
+     */
+    public function get(PageImageSlot $slot): ?PageImage
+    {
+        /** @var ?PageImage $pageImage */
+        $pageImage = Cache::rememberForever(
+            $this->cacheKey($slot),
+            static fn (): ?PageImage => PageImage::query()->where('slot', $slot->value)->first(),
+        );
 
-    public function __construct(
-        public FileUploadService $fileUploadService,
-    ) {}
+        return $pageImage;
+    }
 
     /**
-     * Resolve the public URL for a page image slot.
+     * Resolve the stored file for a specific page image slot.
+     */
+    public function file(PageImageSlot $slot): ?StoredFile
+    {
+        return $this->get($slot)?->file();
+    }
+
+    /**
+     * Resolve the public URL for a specific page image slot.
      */
     public function url(PageImageSlot $slot): ?string
     {
-        $path = $this->imagePath($slot);
-
-        if ($path !== null) {
-            return $this->fileUploadService->getPublicUrl($path);
-        }
-
-        return null;
+        return $this->file($slot)?->url();
     }
 
     /**
-     * Resolve the admin preview URL for a page image slot.
-     */
-    public function previewUrl(PageImageSlot $slot): ?string
-    {
-        $path = $this->imagePath($slot);
-
-        if ($path !== null) {
-            return route('admin.files.show', ['path' => $path]);
-        }
-
-        return null;
-    }
-
-    /**
-     * Resolve the alt text for a page image slot, falling back to its default alt text.
+     * Resolve the alt text for a specific page image slot, falling back to its default.
      */
     public function alt(PageImageSlot $slot): string
     {
-        $record = $this->all()[$slot->value] ?? null;
+        $altText = $this->get($slot)?->alt_text;
 
-        if ($record !== null && is_string($record['alt_text']) && $record['alt_text'] !== '') {
-            return $record['alt_text'];
+        if (is_string($altText) && $altText !== '') {
+            return $altText;
         }
 
         return $slot->defaultAlt();
-    }
-
-    /**
-     * Get the stored custom image path on the default disk, if any.
-     */
-    public function imagePath(PageImageSlot $slot): ?string
-    {
-        $record = $this->all()[$slot->value] ?? null;
-
-        if ($record !== null && is_string($record['image_path']) && $record['image_path'] !== '') {
-            return $record['image_path'];
-        }
-
-        return null;
-    }
-
-    /**
-     * Get the stored custom alt text override, if any.
-     */
-    public function customAlt(PageImageSlot $slot): ?string
-    {
-        $record = $this->all()[$slot->value] ?? null;
-
-        if ($record !== null && is_string($record['alt_text']) && $record['alt_text'] !== '') {
-            return $record['alt_text'];
-        }
-
-        return null;
-    }
-
-    /**
-     * Determine whether the slot currently has a custom image or alt text override.
-     */
-    public function hasOverride(PageImageSlot $slot): bool
-    {
-        return $this->imagePath($slot) !== null || $this->customAlt($slot) !== null;
     }
 
     /**
@@ -108,52 +69,31 @@ class PageImageService
             ],
         );
 
-        $this->clearCache();
+        $this->clearCache($slot);
 
         return $pageImage;
     }
 
     /**
-     * Remove any custom override for a page image slot, reverting to its default.
+     * Remove any custom override for a page image slot.
      */
     public function reset(PageImageSlot $slot): void
     {
         PageImage::query()->where('slot', $slot->value)->delete();
 
-        $this->clearCache();
+        $this->clearCache($slot);
     }
 
     /**
-     * Clear the cached page image map.
+     * Clear the cached PageImage record for a specific slot.
      */
-    public function clearCache(): void
+    public function clearCache(PageImageSlot $slot): void
     {
-        Cache::forget(self::CACHE_KEY);
+        Cache::forget($this->cacheKey($slot));
     }
 
-    /**
-     * Load all configured page image overrides keyed by slot value.
-     *
-     * @return array<string, array{image_path: ?string, alt_text: ?string}>
-     */
-    protected function all(): array
+    protected function cacheKey(PageImageSlot $slot): string
     {
-        /** @var array<string, array{image_path: ?string, alt_text: ?string}> $records */
-        $records = Cache::rememberForever(self::CACHE_KEY, static function (): array {
-            $map = [];
-
-            $validSlots = array_column(PageImageSlot::cases(), 'value');
-
-            foreach (PageImage::query()->whereIn('slot', $validSlots)->get(['slot', 'image_path', 'alt_text']) as $pageImage) {
-                $map[$pageImage->slot->value] = [
-                    'image_path' => $pageImage->image_path,
-                    'alt_text' => $pageImage->alt_text,
-                ];
-            }
-
-            return $map;
-        });
-
-        return $records;
+        return "page_image.{$slot->value}";
     }
 }

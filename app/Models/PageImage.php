@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\PageImageSlot;
 use App\Services\PageImageService;
+use App\Support\StoredFile;
 use Database\Factories\PageImageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -26,13 +27,22 @@ class PageImage extends Model
 
     protected static function booted(): void
     {
-        static::saved(static function (): void {
-            app(PageImageService::class)->clearCache();
+        static::saved(static function (self $pageImage): void {
+            app(PageImageService::class)->clearCache($pageImage->slot);
         });
 
-        static::deleted(static function (): void {
-            app(PageImageService::class)->clearCache();
+        static::deleted(static function (self $pageImage): void {
+            app(PageImageService::class)->clearCache($pageImage->slot);
         });
+    }
+
+    public function file(): ?StoredFile
+    {
+        if (! is_string($this->image_path) || $this->image_path === '') {
+            return null;
+        }
+
+        return new StoredFile($this->image_path);
     }
 
     /**
