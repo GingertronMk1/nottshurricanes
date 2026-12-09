@@ -3,7 +3,8 @@
 use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\CommitteeController;
 use App\Http\Controllers\ExternalLinksController;
-use App\Http\Controllers\FixturesController;
+use App\Http\Controllers\TouchFixturesController;
+use App\Http\Controllers\UnionFixturesController;
 
 Route::get('/', fn () => view('welcome'))->name('home');
 
@@ -24,7 +25,7 @@ Route::prefix('/rugby-union')->name('rugby-union.')->group(function () {
     Route::get('/training-sessions', fn () => view('training-sessions'))->name('training-sessions');
 });
 
-Route::get('/fixtures/touch', [FixturesController::class, 'touchIndex'])->name('fixtures.touch.index');
-Route::get('/fixtures/touch/{fixture}', [FixturesController::class, 'touchShow'])->name('fixtures.touch.show');
-Route::get('/fixtures/union', [FixturesController::class, 'unionIndex'])->name('fixtures.union.index');
-Route::get('/fixtures/union/{fixture}', [FixturesController::class, 'unionShow'])->name('fixtures.union.show');
+Route::get('/fixtures/touch', [TouchFixturesController::class, 'index'])->name('fixtures.touch.index');
+Route::get('/fixtures/touch/{fixture}', [TouchFixturesController::class, 'show'])->name('fixtures.touch.show');
+Route::get('/fixtures/union', [UnionFixturesController::class, 'index'])->name('fixtures.union.index');
+Route::get('/fixtures/union/{fixture}', [UnionFixturesController::class, 'show'])->name('fixtures.union.show');
