@@ -90,3 +90,16 @@ it('lists only image files with listImages', function (): void {
     expect($images)->toHaveCount(1)
         ->and($images)->toHaveKey(md5($photoPath));
 });
+
+it('ignores livewire temporary files when listing files', function (): void {
+    Storage::fake();
+
+    $service = new FileUploadService;
+    $photoPath = $service->uploadPhoto(UploadedFile::fake()->image('hero.png'));
+    Storage::disk()->put('livewire-tmp/temp-upload.bin', 'temporary');
+
+    $files = $service->listFiles();
+
+    expect($files)->toHaveCount(1)
+        ->and($files)->toHaveKey(md5($photoPath));
+});

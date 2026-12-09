@@ -85,7 +85,7 @@ class FileUploadService
         foreach ($filesystem->allFiles() as $path) {
             $filename = basename($path);
 
-            if (str_starts_with($filename, '.')) {
+            if (str_starts_with($filename, '.') || str_starts_with($path, 'livewire-tmp/')) {
                 continue;
             }
 
@@ -140,7 +140,8 @@ class FileUploadService
             throw new InvalidArgumentException("Unsupported file type: {$mimeType}");
         }
 
-        $path = Storage::disk($disk)->putFile($directory, $file);
+        $options = $disk !== null ? ['disk' => $disk] : [];
+        $path = $file->store($directory, $options);
 
         if ($path === false) {
             throw new RuntimeException('Failed to store uploaded file.');
