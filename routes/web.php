@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\AdminFileController;
 use App\Http\Controllers\BlogPostController;
 use App\Http\Controllers\CommitteeController;
 use App\Http\Controllers\ExternalLinksController;
 use App\Http\Controllers\TouchFixturesController;
 use App\Http\Controllers\UnionFixturesController;
+use Filament\Http\Middleware\Authenticate;
 
 Route::get('/', fn () => view('welcome'))->name('home');
 
@@ -29,3 +31,8 @@ Route::get('/fixtures/touch', [TouchFixturesController::class, 'index'])->name('
 Route::get('/fixtures/touch/{fixture}', [TouchFixturesController::class, 'show'])->name('fixtures.touch.show');
 Route::get('/fixtures/union', [UnionFixturesController::class, 'index'])->name('fixtures.union.index');
 Route::get('/fixtures/union/{fixture}', [UnionFixturesController::class, 'show'])->name('fixtures.union.show');
+
+Route::get('/admin/files/view/{path}', AdminFileController::class)
+    ->where('path', '.*')
+    ->middleware(Authenticate::class)
+    ->name('admin.files.show');

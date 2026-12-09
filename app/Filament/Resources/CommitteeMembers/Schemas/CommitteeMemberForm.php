@@ -3,12 +3,10 @@
 namespace App\Filament\Resources\CommitteeMembers\Schemas;
 
 use App\Models\User;
-use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
-use Filament\Schemas\Components\Group;
 use Filament\Schemas\Schema;
 
 class CommitteeMemberForm
@@ -35,12 +33,6 @@ class CommitteeMemberForm
                     ->options(User::query()->pluck('name', 'id'))
                     ->columnSpan(1)
                     ->label('User (optional)'),
-                Group::make()
-                    ->relationship('profilePicture')
-                    ->columnSpan(2)
-                    ->schema([
-                        FileUpload::make('filename'),
-                    ]),
             ]);
     }
 }
