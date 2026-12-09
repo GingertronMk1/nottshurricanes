@@ -16,14 +16,14 @@
         "laravel-vite-plugin": "^3.1",
         "material-icons": "^1.13.14",
         "tailwindcss": "^4.1.1",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
     },
     "devDependencies": {
         "@types/node": "^26.6.11",
         "prettier": "^3.10.2",
         "prettier-plugin-blade": "^3.3.3",
         "prettier-plugin-tailwindcss": "^0.8.1",
-        "vite-plus": "1.8.0"
+        "vite-plus": "1.9.0"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1",
@@ -32,7 +32,7 @@
         "lightningcss-linux-x64-gnu": "^1.29.1"
     },
     "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
     },
     "packageManager": "npm@12.2.2"
 }
