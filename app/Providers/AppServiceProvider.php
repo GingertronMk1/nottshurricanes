@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Models\BlogPost;
 use App\Models\Fixture;
+use App\Services\PageImageService;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Date;
@@ -45,6 +46,16 @@ class AppServiceProvider extends ServiceProvider
                     ->limit(3)
                     ->get(),
             ]);
+        });
+
+        View::composer([
+            'welcome',
+            'committee',
+            'components.header',
+            'components.footer',
+            'components.page-banner',
+        ], function (ViewContract $view): void {
+            $view->with('pageImages', app(PageImageService::class));
         });
     }
 

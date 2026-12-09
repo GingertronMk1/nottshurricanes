@@ -2,14 +2,20 @@
 
 namespace App\Models;
 
+use App\Services\FileUploadService;
 use Database\Factories\CommitteeMemberFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property ?string $image_path
+ * @property-read ?string $profile_picture_url
+ */
 #[Fillable([
     'name',
     'role',
@@ -17,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'sort_order',
     'is_active',
     'description',
+    'image_path',
     'user_id',
 ])]
 class CommitteeMember extends Model
@@ -41,5 +48,19 @@ class CommitteeMember extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * @return Attribute<?string, never>
+     */
+    protected function profilePictureUrl(): Attribute
+    {
+        return Attribute::get(function (): ?string {
+            if (! is_string($this->image_path) || $this->image_path === '') {
+                return null;
+            }
+
+            return app(FileUploadService::class)->getPublicUrl($this->image_path);
+        });
     }
 }

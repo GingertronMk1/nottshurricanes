@@ -4,6 +4,7 @@
     <x-page-banner
         title="About Us"
         subtitle="Nottinghamshire's first and only LGBTQ+ inclusive rugby club. Established 2019."
+        :banner-slot="\App\Enums\PageImageSlot::AboutUsBanner"
     />
 
     <section class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">

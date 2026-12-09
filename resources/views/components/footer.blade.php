@@ -8,8 +8,8 @@
             <div class="flex flex-col gap-4 md:col-span-5">
                 <a href="{{ route('home') }}" wire:navigate class="flex items-center gap-3">
                     <img
-                        src="{{ Vite::asset('resources/images/club_logo.jpg') }}"
-                        alt="Nottinghamshire Hurricanes crest"
+                        src="{{ $pageImages->url(\App\Enums\PageImageSlot::ClubLogo) }}"
+                        alt="{{ $pageImages->alt(\App\Enums\PageImageSlot::ClubLogo) }}"
                         class="h-12 w-12 shrink-0 object-cover ring-1 ring-white/20"
                     />
                     <span class="font-hurricanes-header text-3xl leading-none text-white">

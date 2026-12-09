@@ -4,6 +4,7 @@
     <x-page-banner
         title="Touch Rugby Fixtures"
         subtitle="Upcoming matches and results for the Nottinghamshire Hurricanes touch squad."
+        :banner-slot="\App\Enums\PageImageSlot::TouchFixturesBanner"
     >
         <div class="flex flex-wrap gap-2">
             <a

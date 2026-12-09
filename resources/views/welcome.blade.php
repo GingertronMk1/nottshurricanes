@@ -4,8 +4,8 @@
     {{-- Full-bleed photographic club hero --}}
     <section class="bg-hurricanes-black relative overflow-hidden text-white">
         <img
-            src="{{ Vite::asset('resources/images/ro_in_manchester.jpg') }}"
-            alt="Nottinghamshire Hurricanes playing rugby in Manchester"
+            src="{{ $pageImages->url(\App\Enums\PageImageSlot::HomeHero) }}"
+            alt="{{ $pageImages->alt(\App\Enums\PageImageSlot::HomeHero) }}"
             class="absolute inset-0 h-full w-full object-cover object-center opacity-40"
         />
         <div class="absolute inset-0 bg-black/55" aria-hidden="true"></div>
@@ -136,8 +136,8 @@
             </div>
             <div class="lg:col-span-6">
                 <img
-                    src="{{ Vite::asset('resources/images/ro_in_manchester.jpg') }}"
-                    alt="Ro in Manchester"
+                    src="{{ $pageImages->url(\App\Enums\PageImageSlot::HomeWhoAreWe) }}"
+                    alt="{{ $pageImages->alt(\App\Enums\PageImageSlot::HomeWhoAreWe) }}"
                     class="aspect-4/3 w-full object-cover"
                 />
             </div>
@@ -149,8 +149,8 @@
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-20">
             <div class="order-2 lg:order-1 lg:col-span-6">
                 <img
-                    src="{{ Vite::asset('resources/images/bas_looking_stern.jpg') }}"
-                    alt="Bas looking stern"
+                    src="{{ $pageImages->url(\App\Enums\PageImageSlot::HomeSocialClub) }}"
+                    alt="{{ $pageImages->alt(\App\Enums\PageImageSlot::HomeSocialClub) }}"
                     class="aspect-4/3 w-full object-cover"
                 />
             </div>
@@ -270,8 +270,8 @@
             </div>
             <div class="lg:col-span-6">
                 <img
-                    src="{{ Vite::asset('resources/images/me_looking_fat.jpg') }}"
-                    alt="Jack at the Nottinghamshire Hurricanes"
+                    src="{{ $pageImages->url(\App\Enums\PageImageSlot::HomeCallToAction) }}"
+                    alt="{{ $pageImages->alt(\App\Enums\PageImageSlot::HomeCallToAction) }}"
                     class="aspect-4/3 w-full object-cover"
                 />
             </div>

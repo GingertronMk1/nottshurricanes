@@ -4,6 +4,7 @@
     <x-page-banner
         title="External Links"
         subtitle="Official club shop and social media channels for the Nottinghamshire Hurricanes."
+        :banner-slot="\App\Enums\PageImageSlot::ExternalLinksBanner"
     />
 
     <section class="mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6 lg:px-8">

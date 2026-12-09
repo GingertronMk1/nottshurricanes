@@ -8,6 +8,7 @@
     <x-page-banner
         :title="$pageTitle"
         subtitle="Open to players of all abilities, genders, and sexualities aged 18 and over. Your first month is free."
+        :banner-slot="$isTouch ? \App\Enums\PageImageSlot::TouchTrainingBanner : \App\Enums\PageImageSlot::UnionTrainingBanner"
     >
         <div class="flex flex-wrap gap-2">
             <a
