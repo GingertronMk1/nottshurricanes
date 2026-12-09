@@ -33,13 +33,13 @@ The public site is modelled on professional rugby club portals across the Super 
 
 Tokens are defined in `resources/css/app.css` via Tailwind v4 `@theme`:
 
-| Token | Hex | RGB | Usage |
-| :--- | :--- | :--- | :--- |
-| `hurricanes-purple` | `#b05870` | `rgb(176 88 112)` | Primary brand accent: active nav items, primary CTAs, accent rules (`border-l-4`, `border-b-4`), score badges |
-| `hurricanes-purple-dark` | `#8c3e54` | `rgb(140 62 84)` | Hover state for solid purple buttons and light-mode accent links |
-| `hurricanes-purple-light` | `#cc7e93` | `rgb(204 126 147)` | Accent text and link hover states on dark (`hurricanes-black` / `hurricanes-surface`) backgrounds |
-| `hurricanes-black` | `#0c0c0e` | `rgb(12 12 14)` | Sticky header, footer, page banners, dark editorial bands, and dark-mode page canvas |
-| `hurricanes-surface` | `#16161a` | `rgb(22 22 26)` | Secondary dark surfaces: dropdown menus, mobile nav drawer, matchday strip, and dark-mode panels |
+| Token                     | Hex       | RGB                | Usage                                                                                                         |
+| :------------------------ | :-------- | :----------------- | :------------------------------------------------------------------------------------------------------------ |
+| `hurricanes-purple`       | `#b05870` | `rgb(176 88 112)`  | Primary brand accent: active nav items, primary CTAs, accent rules (`border-l-4`, `border-b-4`), score badges |
+| `hurricanes-purple-dark`  | `#8c3e54` | `rgb(140 62 84)`   | Hover state for solid purple buttons and light-mode accent links                                              |
+| `hurricanes-purple-light` | `#cc7e93` | `rgb(204 126 147)` | Accent text and link hover states on dark (`hurricanes-black` / `hurricanes-surface`) backgrounds             |
+| `hurricanes-black`        | `#0c0c0e` | `rgb(12 12 14)`    | Sticky header, footer, page banners, dark editorial bands, and dark-mode page canvas                          |
+| `hurricanes-surface`      | `#16161a` | `rgb(22 22 26)`    | Secondary dark surfaces: dropdown menus, mobile nav drawer, matchday strip, and dark-mode panels              |
 
 - Use flat, solid colours and high-contrast neutrals (`white`, `neutral-50`, `neutral-950`, `hurricanes-black`).
 - Do **not** introduce generic indigo/violet (`#6366f1` / `rgb(99 102 241)`, `#8b5cf6` / `rgb(139 92 246)`), diagonal purple gradients, backdrop-blur glassmorphism, or decorative background blobs.
@@ -68,5 +68,5 @@ Every visual element must orient the user, communicate state, or guide attention
 - **No fake telemetry or pulsing badges**: Never use `animate-pulse`/`animate-ping` dots or static status pills (`ACTIVE`, `LIVE`, `VERIFIED`). Only display state labels when they reflect real data (e.g. final score when a fixture has been played).
 - **No card inception**: Avoid nesting bordered rounded cards inside cards or defaulting to identical 3-column rounded card grids. Use typographic scale, asymmetric layouts, and divider rules.
 - **No emojis in UI chrome**: Do not put emojis in headings, navigation links, or buttons. Use Material Icons sparingly only where they clarify an interaction (e.g. menu toggle, dropdown chevron).
-- **Plain-spoken club copy**: Write direct, welcoming, human copy in the Hurricanes' voice. Avoid startup/marketing clichés (*elevate, unleash, supercharge, empower, seamless, cutting-edge*) and never leak implementation details (framework, build tools, or backend state) into user-facing text.
+- **Plain-spoken club copy**: Write direct, welcoming, human copy in the Hurricanes' voice. Avoid startup/marketing clichés (_elevate, unleash, supercharge, empower, seamless, cutting-edge_) and never leak implementation details (framework, build tools, or backend state) into user-facing text.
 - **Preserve routes**: Keep URLs and named routes stable and use `route(...)` with `wire:navigate` for internal navigation.
