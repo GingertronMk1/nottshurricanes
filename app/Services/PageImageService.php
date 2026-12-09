@@ -14,11 +14,33 @@ class PageImageService
      */
     public function get(PageImageSlot $slot): ?PageImage
     {
-        /** @var ?PageImage $pageImage */
-        $pageImage = Cache::rememberForever(
+        /** @var ?array{image_path: ?string, alt_text: ?string} $data */
+        $data = Cache::rememberForever(
             $this->cacheKey($slot),
-            static fn (): ?PageImage => PageImage::query()->where('slot', $slot->value)->first(),
+            static function () use ($slot): ?array {
+                $pageImage = PageImage::query()
+                    ->where('slot', $slot->value)
+                    ->first(['image_path', 'alt_text']);
+
+                if ($pageImage === null) {
+                    return null;
+                }
+
+                return [
+                    'image_path' => $pageImage->image_path,
+                    'alt_text' => $pageImage->alt_text,
+                ];
+            },
         );
+
+        if ($data === null) {
+            return null;
+        }
+
+        $pageImage = new PageImage;
+        $pageImage->slot = $slot;
+        $pageImage->image_path = $data['image_path'];
+        $pageImage->alt_text = $data['alt_text'];
 
         return $pageImage;
     }
@@ -94,6 +116,6 @@ class PageImageService
 
     protected function cacheKey(PageImageSlot $slot): string
     {
-        return "page_image.{$slot->value}";
+        return "page_image_slot.{$slot->value}";
     }
 }

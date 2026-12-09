@@ -204,3 +204,25 @@ it('renders custom images across all currently specified public pages', function
     'union training banner' => [PageImageSlot::UnionTrainingBanner, 'rugby-union.training-sessions'],
     'union fixtures banner' => [PageImageSlot::UnionFixturesBanner, 'rugby-union.fixtures.index'],
 ]);
+
+it('hydrates cached page images safely when using a serialized cache store', function (): void {
+    config()->set('cache.default', 'database');
+
+    Storage::fake();
+
+    $fileUploadService = new FileUploadService;
+    $path = $fileUploadService->uploadPhoto(UploadedFile::fake()->image('cached-hero.jpg'));
+
+    $service = app(PageImageService::class);
+    $service->update(PageImageSlot::HomeHero, $path, 'Cached hero alt');
+
+    // First call populates the serialized database cache; second call reads and unserializes it.
+    $first = $service->get(PageImageSlot::HomeHero);
+    $second = $service->get(PageImageSlot::HomeHero);
+
+    expect($first)->toBeInstanceOf(PageImage::class)
+        ->and($second)->toBeInstanceOf(PageImage::class)
+        ->and($second?->image_path)->toBe($path)
+        ->and($second?->alt_text)->toBe('Cached hero alt')
+        ->and($service->url(PageImageSlot::HomeHero))->toBe($fileUploadService->getPublicUrl($path));
+});
