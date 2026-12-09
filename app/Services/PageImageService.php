@@ -9,6 +9,8 @@ use Illuminate\Support\Facades\Storage;
 
 class PageImageService
 {
+    public const string PLACEHOLDER_IMAGE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=';
+
     /**
      * Retrieve the configured PageImage record for a specific slot.
      */
@@ -46,14 +48,14 @@ class PageImageService
     }
 
     /**
-     * Resolve the public URL for a specific page image slot.
+     * Resolve the public URL for a specific page image slot, falling back to a transparent PNG placeholder.
      */
-    public function url(PageImageSlot $slot): ?string
+    public function url(PageImageSlot $slot): string
     {
         $path = $this->get($slot)?->image_path;
 
         if (! is_string($path) || $path === '') {
-            return null;
+            return self::PLACEHOLDER_IMAGE;
         }
 
         return Storage::temporaryUrl($path, now()->addDay());

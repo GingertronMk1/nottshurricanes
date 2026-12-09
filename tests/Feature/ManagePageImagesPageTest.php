@@ -227,3 +227,15 @@ it('hydrates cached page images safely when using a serialized cache store', fun
         ->and($second?->alt_text)->toBe('Cached hero alt')
         ->and($service->url(PageImageSlot::HomeHero))->toBe(Storage::temporaryUrl($path, now()->addDay()));
 });
+
+it('falls back to a base64-encoded transparent png when a page image slot has no image set', function (): void {
+    Storage::fake();
+
+    $service = app(PageImageService::class);
+
+    expect($service->url(PageImageSlot::HomeHero))->toBe(PageImageService::PLACEHOLDER_IMAGE);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSeeHtml('src="'.PageImageService::PLACEHOLDER_IMAGE.'"');
+});
