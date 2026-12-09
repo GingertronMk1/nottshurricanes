@@ -33,11 +33,11 @@ test('fixtures are filtered by rugby type and shown individually', function () {
     $touchFixture = Fixture::factory()->create(['type' => 'touch', 'opposition' => 'Touch opponents']);
     $unionFixture = Fixture::factory()->create(['type' => 'union', 'opposition' => 'Union opponents']);
 
-    $this->get(route('fixtures.touch.index'))->assertOk()->assertSee('Touch opponents')->assertDontSee('Union opponents');
-    $this->get(route('fixtures.touch.show', $touchFixture))->assertOk()->assertSee('Touch opponents')->assertSee('Tapping off at');
+    $this->get(route('touch-rugby.fixtures.index'))->assertOk()->assertSee('Touch opponents')->assertDontSee('Union opponents');
+    $this->get(route('touch-rugby.fixtures.show', $touchFixture))->assertOk()->assertSee('Touch opponents')->assertSee('Tapping off at');
 
-    $this->get(route('fixtures.union.index'))->assertOk()->assertSee('Union opponents')->assertDontSee('Touch opponents');
-    $this->get(route('fixtures.union.show', $unionFixture))->assertOk()->assertSee('Union opponents')->assertSee('Kicking off at');
+    $this->get(route('rugby-union.fixtures.index'))->assertOk()->assertSee('Union opponents')->assertDontSee('Touch opponents');
+    $this->get(route('rugby-union.fixtures.show', $unionFixture))->assertOk()->assertSee('Union opponents')->assertSee('Kicking off at');
 
     $this->get('/fixtures/invalid')->assertNotFound();
 });

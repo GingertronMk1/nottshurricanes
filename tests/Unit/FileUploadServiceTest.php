@@ -77,3 +77,16 @@ it('lists uploaded files with metadata and public urls', function (): void {
         ->and($files[md5($photoPath)]['type'])->toBe('photo')
         ->and($files[md5($photoPath)]['url'])->toBe($service->getPublicUrl($photoPath));
 });
+
+it('lists only image files with listImages', function (): void {
+    Storage::fake('public');
+
+    $service = new FileUploadService;
+    $service->uploadDocument(UploadedFile::fake()->create('guide.pdf', 50, 'application/pdf'));
+    $photoPath = $service->uploadPhoto(UploadedFile::fake()->image('hero.png'));
+
+    $images = $service->listImages();
+
+    expect($images)->toHaveCount(1)
+        ->and($images)->toHaveKey(md5($photoPath));
+});

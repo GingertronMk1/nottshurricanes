@@ -21,16 +21,21 @@ Route::prefix('/blog')->name('blog.')->group(function () {
 
 Route::prefix('/touch-rugby')->name('touch-rugby.')->group(function () {
     Route::get('/training-sessions', fn () => view('training-sessions'))->name('training-sessions');
+
+    Route::prefix('/fixtures')->name('fixtures.')->group(function () {
+        Route::get('/', [TouchFixturesController::class, 'index'])->name('index');
+        Route::get('/{fixture}', [TouchFixturesController::class, 'show'])->name('show');
+    });
 });
 
 Route::prefix('/rugby-union')->name('rugby-union.')->group(function () {
     Route::get('/training-sessions', fn () => view('training-sessions'))->name('training-sessions');
-});
 
-Route::get('/fixtures/touch', [TouchFixturesController::class, 'index'])->name('fixtures.touch.index');
-Route::get('/fixtures/touch/{fixture}', [TouchFixturesController::class, 'show'])->name('fixtures.touch.show');
-Route::get('/fixtures/union', [UnionFixturesController::class, 'index'])->name('fixtures.union.index');
-Route::get('/fixtures/union/{fixture}', [UnionFixturesController::class, 'show'])->name('fixtures.union.show');
+    Route::prefix('/fixtures')->name('fixtures.')->group(function () {
+        Route::get('/', [UnionFixturesController::class, 'index'])->name('index');
+        Route::get('/{fixture}', [UnionFixturesController::class, 'show'])->name('show');
+    });
+});
 
 Route::get('/admin/files/view/{path}', AdminFileController::class)
     ->where('path', '.*')
