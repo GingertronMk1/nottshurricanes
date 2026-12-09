@@ -18,14 +18,16 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Cache NPM
-        uses: actions/cache@v6
+      - name: Restore NPM cache
+        id: npm-cache
+        uses: actions/cache/restore@v6
         with:
           path: node_modules
           key: ${{ runner.os }}-sail-node-${{ hashFiles('composer.lock', 'package-lock.json') }}
 
-      - name: Cache Composer
-        uses: actions/cache@v6
+      - name: Restore Composer cache
+        id: composer-cache
+        uses: actions/cache/restore@v6
         with:
           path: vendor
           key: ${{ runner.os }}-sail-php-${{ hashFiles('composer.lock') }}
@@ -47,9 +49,9 @@ jobs:
           EOF
           echo "WWWGROUP=$(id -g)" >> "$GITHUB_ENV"
 
-      - name: Cache Sail image
+      - name: Restore Sail image cache
         id: sail-image
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: /tmp/sail-image.tar
           key: ${{ runner.os }}-sail-image-${{ env.WWWGROUP }}-${{ hashFiles('compose.yaml', 'composer.lock') }}
@@ -59,10 +61,18 @@ jobs:
         run: docker load --input /tmp/sail-image.tar
 
       - name: Build and cache Sail image
+        id: sail-build
         if: steps.sail-image.outputs.cache-hit != 'true'
         run: |
           vendor/bin/sail build laravel.test
           docker save sail-8.5/app --output /tmp/sail-image.tar
+
+      - name: Save Sail image cache
+        if: ${{ !cancelled() && steps.sail-image.outputs.cache-hit != 'true' && steps.sail-build.outcome == 'success' }}
+        uses: actions/cache/save@v6
+        with:
+          path: /tmp/sail-image.tar
+          key: ${{ runner.os }}-sail-image-${{ env.WWWGROUP }}-${{ hashFiles('compose.yaml', 'composer.lock') }}
 
       - name: Start Sail and wait for MySQL
         run: vendor/bin/sail up -d --wait
@@ -70,6 +80,20 @@ jobs:
       - name: Setup Application
         id: setup
         run: vendor/bin/sail composer setup
+
+      - name: Save NPM cache
+        if: ${{ !cancelled() && steps.npm-cache.outputs.cache-hit != 'true' && steps.setup.outcome == 'success' }}
+        uses: actions/cache/save@v6
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-sail-node-${{ hashFiles('composer.lock', 'package-lock.json') }}
+
+      - name: Save Composer cache
+        if: ${{ !cancelled() && steps.composer-cache.outputs.cache-hit != 'true' && steps.setup.outcome == 'success' }}
+        uses: actions/cache/save@v6
+        with:
+          path: vendor
+          key: ${{ runner.os }}-sail-php-${{ hashFiles('composer.lock') }}
 
       - name: Run NPM checks
         if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
