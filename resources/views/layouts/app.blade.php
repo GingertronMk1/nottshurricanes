@@ -10,7 +10,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
     <title>
-        @hasSection('title') @yield('title')| @endif
+        @hasSection('title') @yield('title') | @endif
         {{ config('app.name', 'Nottinghamshire Hurricanes') }}
     </title>
 </head>
