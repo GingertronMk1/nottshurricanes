@@ -4,8 +4,6 @@ namespace App\Enums;
 
 enum PageImageSlot: string
 {
-    case ClubLogo = 'site.club_logo';
-
     case HomeHero = 'home.hero';
     case HomeWhoAreWe = 'home.who_are_we';
     case HomeSocialClub = 'home.social_club';
@@ -23,7 +21,6 @@ enum PageImageSlot: string
     public function label(): string
     {
         return match ($this) {
-            self::ClubLogo => 'Club Logo',
             self::HomeHero => 'Hero Background',
             self::HomeWhoAreWe => 'Who Are We?',
             self::HomeSocialClub => "We're a Social Club!",
@@ -42,7 +39,6 @@ enum PageImageSlot: string
     public function group(): string
     {
         return match ($this) {
-            self::ClubLogo => 'Site-wide',
             self::HomeHero,
             self::HomeWhoAreWe,
             self::HomeSocialClub,
@@ -61,7 +57,6 @@ enum PageImageSlot: string
     public function description(): string
     {
         return match ($this) {
-            self::ClubLogo => 'Shown in the site header, footer, and as the fallback committee photo.',
             self::HomeHero => 'Full-bleed background photo behind the hero on the home page.',
             self::HomeWhoAreWe => 'Photo alongside the "Who are we?" section on the home page.',
             self::HomeSocialClub => 'Photo alongside the "We\'re a social club!" section on the home page.',
@@ -77,29 +72,9 @@ enum PageImageSlot: string
         };
     }
 
-    public function defaultAsset(): ?string
-    {
-        return match ($this) {
-            self::ClubLogo => 'resources/images/club_logo.jpg',
-            self::HomeHero,
-            self::HomeWhoAreWe,
-            self::HomeSocialClub,
-            self::HomeCallToAction,
-            self::AboutUsBanner,
-            self::CommitteeBanner,
-            self::ExternalLinksBanner,
-            self::BlogBanner,
-            self::TouchTrainingBanner,
-            self::TouchFixturesBanner,
-            self::UnionTrainingBanner,
-            self::UnionFixturesBanner => null,
-        };
-    }
-
     public function defaultAlt(): string
     {
         return match ($this) {
-            self::ClubLogo => 'Nottinghamshire Hurricanes crest',
             self::HomeHero => 'Nottinghamshire Hurricanes playing rugby in Manchester',
             self::HomeWhoAreWe => 'Who we are',
             self::HomeSocialClub => 'A social club',

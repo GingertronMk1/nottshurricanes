@@ -39,7 +39,7 @@ class FileUploadService
     public function uploadDocument(
         UploadedFile $file,
         string $directory = 'documents',
-        string $disk = 'public',
+        ?string $disk = null,
     ): string {
         return $this->upload($file, $directory, self::DOCUMENT_MIME_TYPES, $disk);
     }
@@ -50,7 +50,7 @@ class FileUploadService
     public function uploadPhoto(
         UploadedFile $file,
         string $directory = 'photos',
-        string $disk = 'public',
+        ?string $disk = null,
     ): string {
         return $this->upload($file, $directory, self::PHOTO_MIME_TYPES, $disk);
     }
@@ -58,7 +58,7 @@ class FileUploadService
     /**
      * Delete a previously uploaded file from storage.
      */
-    public function delete(string $path, string $disk = 'public'): bool
+    public function delete(string $path, ?string $disk = null): bool
     {
         return Storage::disk($disk)->delete($path);
     }
@@ -66,7 +66,7 @@ class FileUploadService
     /**
      * Get the public URL for a stored file.
      */
-    public function getPublicUrl(string $path, string $disk = 'public'): string
+    public function getPublicUrl(string $path, ?string $disk = null): string
     {
         return Storage::disk($disk)->url($path);
     }
@@ -76,7 +76,7 @@ class FileUploadService
      *
      * @return array<string, array{path: string, filename: string, type: string, url: string, size: int, last_modified: int}>
      */
-    public function listFiles(string $disk = 'public'): array
+    public function listFiles(?string $disk = null): array
     {
         $filesystem = Storage::disk($disk);
 
@@ -109,7 +109,7 @@ class FileUploadService
      *
      * @return array<string, array{path: string, filename: string, type: string, url: string, size: int, last_modified: int}>
      */
-    public function listImages(string $disk = 'public'): array
+    public function listImages(?string $disk = null): array
     {
         $filesystem = Storage::disk($disk);
 
@@ -132,7 +132,7 @@ class FileUploadService
         UploadedFile $file,
         string $directory,
         array $allowedMimeTypes,
-        string $disk,
+        ?string $disk = null,
     ): string {
         $mimeType = $file->getMimeType();
 

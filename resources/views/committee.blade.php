@@ -16,7 +16,7 @@
                     <article class="flex flex-col">
                         <div class="bg-hurricanes-black relative overflow-hidden">
                             <img
-                                src="{{ $member->profile_picture_url ?? $pageImages->url(\App\Enums\PageImageSlot::ClubLogo) }}"
+                                src="{{ $member->profile_picture_url ?? Vite::asset('resources/images/club_logo.jpg') }}"
                                 alt="{{ $member->name }}"
                                 class="aspect-square w-full object-cover"
                             />

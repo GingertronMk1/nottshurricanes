@@ -16,13 +16,13 @@ beforeEach(function (): void {
 });
 
 it('renders the files page for an authenticated administrator', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $this->get(ManageFiles::getUrl())->assertOk();
 });
 
 it('uploads files via the filament action and lists them with their public urls', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $photo = UploadedFile::fake()->image('team-photo.jpg');
     $document = UploadedFile::fake()->create('club-policy.pdf', 100, 'application/pdf');
@@ -47,23 +47,23 @@ it('uploads files via the filament action and lists them with their public urls'
 });
 
 it('deletes an uploaded file via the table delete action', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $service = new FileUploadService;
     $path = $service->uploadPhoto(UploadedFile::fake()->image('banner.png'));
     $recordKey = md5($path);
 
-    Storage::disk('public')->assertExists($path);
+    Storage::disk()->assertExists($path);
 
     Livewire::test(ManageFiles::class)
         ->callAction(TestAction::make('delete')->table($recordKey))
         ->assertHasNoActionErrors();
 
-    Storage::disk('public')->assertMissing($path);
+    Storage::disk()->assertMissing($path);
 });
 
 it('links each file to open in a new tab and allows admin panel users to view it', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $service = new FileUploadService;
     $path = $service->uploadPhoto(UploadedFile::fake()->image('team.jpg'));
@@ -77,7 +77,7 @@ it('links each file to open in a new tab and allows admin panel users to view it
 });
 
 it('redirects guests trying to view an uploaded file and returns 404 for missing files', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $service = new FileUploadService;
     $path = $service->uploadDocument(UploadedFile::fake()->create('rules.pdf', 10, 'application/pdf'));

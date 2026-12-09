@@ -39,7 +39,6 @@ class ManagePageImages extends Page
      *     preview_url: ?string,
      *     alt: string,
      *     is_custom: bool,
-     *     has_default: bool,
      * }>>
      */
     public function getGroupedSlots(): array
@@ -56,7 +55,6 @@ class ManagePageImages extends Page
                     'preview_url' => $pageImageService->previewUrl($slot),
                     'alt' => $pageImageService->alt($slot),
                     'is_custom' => $pageImageService->hasOverride($slot),
-                    'has_default' => $slot->defaultAsset() !== null,
                 ],
                 $slots,
             );
@@ -178,22 +176,12 @@ class ManagePageImages extends Page
                 $slot = $this->resolveSlot($arguments['slot'] ?? null);
 
                 if ($slot === null) {
-                    return 'Reset Image';
+                    return 'Remove Image';
                 }
 
-                return $slot->defaultAsset() !== null
-                    ? "Reset {$slot->label()} to default?"
-                    : "Remove {$slot->label()} image?";
+                return "Remove {$slot->label()} image?";
             })
-            ->modalDescription(function (array $arguments): string {
-                $slot = $this->resolveSlot($arguments['slot'] ?? null);
-
-                if ($slot !== null && $slot->defaultAsset() === null) {
-                    return 'This will remove the custom banner photo and restore the solid dark banner. The uploaded file will remain in Media > Files.';
-                }
-
-                return 'This will revert this slot back to the built-in default image. The uploaded file will remain in Media > Files.';
-            })
+            ->modalDescription('This will remove the custom image from this slot. The uploaded file will remain in Media > Files.')
             ->action(function (array $arguments, PageImageService $pageImageService): void {
                 $slot = $this->resolveSlot($arguments['slot'] ?? null);
 

@@ -22,14 +22,13 @@ beforeEach(function (): void {
 });
 
 it('renders the page images admin page for an authenticated administrator and redirects guests', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $this->get(ManagePageImages::getUrl())
         ->assertOk()
-        ->assertSee('Site-wide')
+        ->assertDontSee('Club Logo')
         ->assertSee('Home Page')
         ->assertSee('Page Banners')
-        ->assertSee(PageImageSlot::ClubLogo->label())
         ->assertSee(PageImageSlot::HomeHero->label())
         ->assertSee(PageImageSlot::AboutUsBanner->label());
 
@@ -45,7 +44,7 @@ it('groups page images under the Media navigation group', function (): void {
 });
 
 it('allows an admin to upload a new image and custom alt text for a page slot', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $photo = UploadedFile::fake()->image('new-hero.jpg');
 
@@ -66,7 +65,7 @@ it('allows an admin to upload a new image and custom alt text for a page slot', 
         ->and($record->image_path)->toStartWith('photos/')
         ->and($record->alt_text)->toBe('Hurricanes team huddle before kick-off');
 
-    Storage::disk('public')->assertExists($record->image_path);
+    Storage::disk()->assertExists($record->image_path);
 
     $expectedUrl = (new FileUploadService)->getPublicUrl($record->image_path);
 
@@ -77,7 +76,7 @@ it('allows an admin to upload a new image and custom alt text for a page slot', 
 });
 
 it('renders visual image previews for all uploaded images when opening the change image modal', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $fileUploadService = new FileUploadService;
     $firstPath = $fileUploadService->uploadPhoto(UploadedFile::fake()->image('first-photo.jpg'));
@@ -102,7 +101,7 @@ it('renders visual image previews for all uploaded images when opening the chang
 });
 
 it('allows an admin to assign an existing uploaded image to a page slot', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $fileUploadService = new FileUploadService;
     $existingPath = $fileUploadService->uploadPhoto(UploadedFile::fake()->image('club-banner.jpg'));
@@ -127,7 +126,7 @@ it('allows an admin to assign an existing uploaded image to a page slot', functi
 });
 
 it('rejects a non-existent existing_image path and warns when nothing is provided', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     Livewire::test(ManagePageImages::class)
         ->callAction(
@@ -152,7 +151,7 @@ it('rejects a non-existent existing_image path and warns when nothing is provide
 });
 
 it('allows an admin to reset a slot to default without deleting the uploaded file', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $fileUploadService = new FileUploadService;
     $path = $fileUploadService->uploadPhoto(UploadedFile::fake()->image('about-banner.jpg'));
@@ -171,7 +170,7 @@ it('allows an admin to reset a slot to default without deleting the uploaded fil
         ->assertNotified();
 
     expect(PageImage::query()->where('slot', PageImageSlot::AboutUsBanner->value)->exists())->toBeFalse();
-    Storage::disk('public')->assertExists($path);
+    Storage::disk()->assertExists($path);
 
     $this->get(route('about-us'))
         ->assertOk()
@@ -179,7 +178,7 @@ it('allows an admin to reset a slot to default without deleting the uploaded fil
 });
 
 it('renders custom images across all currently specified public pages', function (PageImageSlot $slot, string $routeName): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $fileUploadService = new FileUploadService;
     $path = $fileUploadService->uploadPhoto(UploadedFile::fake()->image($slot->name.'.jpg'));
@@ -192,7 +191,6 @@ it('renders custom images across all currently specified public pages', function
         ->assertOk()
         ->assertSeeHtml('src="'.$expectedUrl.'"');
 })->with([
-    'club logo on home' => [PageImageSlot::ClubLogo, 'home'],
     'home hero' => [PageImageSlot::HomeHero, 'home'],
     'home who are we' => [PageImageSlot::HomeWhoAreWe, 'home'],
     'home social club' => [PageImageSlot::HomeSocialClub, 'home'],

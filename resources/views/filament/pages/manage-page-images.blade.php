@@ -20,7 +20,7 @@
                                         {{ $slot['label'] }}
                                     </h3>
                                     <x-filament::badge :color="$slot['is_custom'] ? 'success' : 'gray'">
-                                        {{ $slot['is_custom'] ? 'Custom' : ($slot['has_default'] ? 'Default' : 'None') }}
+                                        {{ $slot['is_custom'] ? 'Custom' : 'None' }}
                                     </x-filament::badge>
                                 </div>
 
@@ -72,7 +72,7 @@
                                             icon="heroicon-o-arrow-uturn-left"
                                             wire:click="mountAction('resetImage', { slot: '{{ $slot['slot'] }}' })"
                                         >
-                                            {{ $slot['has_default'] ? 'Reset' : 'Remove' }}
+                                            Remove
                                         </x-filament::button>
                                     @endif
                                 </div>

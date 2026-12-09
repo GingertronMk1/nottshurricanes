@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Enums\PageImageSlot;
 use App\Models\PageImage;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Vite;
 
 class PageImageService
 {
@@ -16,7 +15,7 @@ class PageImageService
     ) {}
 
     /**
-     * Resolve the public URL for a page image slot, falling back to its default Vite asset.
+     * Resolve the public URL for a page image slot.
      */
     public function url(PageImageSlot $slot): ?string
     {
@@ -26,13 +25,7 @@ class PageImageService
             return $this->fileUploadService->getPublicUrl($path);
         }
 
-        $defaultAsset = $slot->defaultAsset();
-
-        if ($defaultAsset === null) {
-            return null;
-        }
-
-        return Vite::asset($defaultAsset);
+        return null;
     }
 
     /**
@@ -46,13 +39,7 @@ class PageImageService
             return route('admin.files.show', ['path' => $path]);
         }
 
-        $defaultAsset = $slot->defaultAsset();
-
-        if ($defaultAsset === null) {
-            return null;
-        }
-
-        return Vite::asset($defaultAsset);
+        return null;
     }
 
     /**
@@ -70,7 +57,7 @@ class PageImageService
     }
 
     /**
-     * Get the stored custom image path on the public disk, if any.
+     * Get the stored custom image path on the default disk, if any.
      */
     public function imagePath(PageImageSlot $slot): ?string
     {
@@ -155,7 +142,9 @@ class PageImageService
         $records = Cache::rememberForever(self::CACHE_KEY, static function (): array {
             $map = [];
 
-            foreach (PageImage::query()->get(['slot', 'image_path', 'alt_text']) as $pageImage) {
+            $validSlots = array_column(PageImageSlot::cases(), 'value');
+
+            foreach (PageImage::query()->whereIn('slot', $validSlots)->get(['slot', 'image_path', 'alt_text']) as $pageImage) {
                 $map[$pageImage->slot->value] = [
                     'image_path' => $pageImage->image_path,
                     'alt_text' => $pageImage->alt_text,

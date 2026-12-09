@@ -1,15 +1,14 @@
 <?php
 
-use App\Enums\PageImageSlot;
 use App\Filament\Resources\CommitteeMembers\Pages\CreateCommitteeMember;
 use App\Filament\Resources\CommitteeMembers\Pages\EditCommitteeMember;
 use App\Models\CommitteeMember;
 use App\Models\User;
 use App\Services\FileUploadService;
-use App\Services\PageImageService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Vite;
 use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
@@ -20,7 +19,7 @@ beforeEach(function (): void {
 });
 
 it('displays visual previews of uploaded images on the committee member form', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $fileUploadService = new FileUploadService;
     $photoPath = $fileUploadService->uploadPhoto(UploadedFile::fake()->image('chair.jpg'));
@@ -35,7 +34,7 @@ it('displays visual previews of uploaded images on the committee member form', f
 });
 
 it('allows an admin to upload a new image when creating a committee member and displays it on the committee page', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $photo = UploadedFile::fake()->image('captain.jpg');
 
@@ -55,7 +54,7 @@ it('allows an admin to upload a new image when creating a committee member and d
     expect($member)->not->toBeNull()
         ->and($member->image_path)->toStartWith('photos/');
 
-    Storage::disk('public')->assertExists($member->image_path);
+    Storage::disk()->assertExists($member->image_path);
 
     $expectedUrl = (new FileUploadService)->getPublicUrl($member->image_path);
 
@@ -66,13 +65,10 @@ it('allows an admin to upload a new image when creating a committee member and d
 });
 
 it('allows an admin to select an existing uploaded image and later clear it when editing a committee member', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $fileUploadService = new FileUploadService;
     $existingPath = $fileUploadService->uploadPhoto(UploadedFile::fake()->image('treasurer.jpg'));
-    $clubLogoPath = $fileUploadService->uploadPhoto(UploadedFile::fake()->image('logo.jpg'));
-
-    app(PageImageService::class)->update(PageImageSlot::ClubLogo, $clubLogoPath);
 
     $member = CommitteeMember::factory()->create([
         'name' => 'Sam Taylor',
@@ -93,7 +89,6 @@ it('allows an admin to select an existing uploaded image and later clear it when
     expect($member->image_path)->toBe($existingPath);
 
     $memberPhotoUrl = $fileUploadService->getPublicUrl($existingPath);
-    $clubLogoUrl = $fileUploadService->getPublicUrl($clubLogoPath);
 
     $this->get(route('committee'))
         ->assertOk()
@@ -113,11 +108,11 @@ it('allows an admin to select an existing uploaded image and later clear it when
     $this->get(route('committee'))
         ->assertOk()
         ->assertDontSeeHtml('src="'.$memberPhotoUrl.'"')
-        ->assertSeeHtml('src="'.$clubLogoUrl.'"');
+        ->assertSeeHtml('src="'.Vite::asset('resources/images/club_logo.jpg').'"');
 });
 
 it('rejects a non-existent image_path when saving a committee member', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $member = CommitteeMember::factory()->create([
         'image_path' => null,

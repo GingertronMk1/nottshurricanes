@@ -19,10 +19,10 @@ class AdminFileController extends Controller
             abort(403);
         }
 
-        if (str_contains($path, '..') || ! Storage::disk('public')->exists($path)) {
+        if (str_contains($path, '..') || ! Storage::disk()->exists($path)) {
             abort(404);
         }
 
-        return Storage::disk('public')->response($path);
+        return Storage::disk()->response($path);
     }
 }
