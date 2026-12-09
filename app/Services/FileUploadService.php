@@ -105,6 +105,25 @@ class FileUploadService
     }
 
     /**
+     * List all uploaded image files on the given disk with metadata and public URLs.
+     *
+     * @return array<string, array{path: string, filename: string, type: string, url: string, size: int, last_modified: int}>
+     */
+    public function listImages(string $disk = 'public'): array
+    {
+        $filesystem = Storage::disk($disk);
+
+        return array_filter(
+            $this->listFiles($disk),
+            static function (array $file) use ($filesystem): bool {
+                $mimeType = $filesystem->mimeType($file['path']);
+
+                return is_string($mimeType) && in_array($mimeType, self::PHOTO_MIME_TYPES, true);
+            },
+        );
+    }
+
+    /**
      * Validate and store an uploaded file on the given disk.
      *
      * @param  list<string>  $allowedMimeTypes

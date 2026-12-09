@@ -3,11 +3,11 @@
         ['title' => 'Blog', 'url' => route('blog.index')],
         ['title' => 'Touch Rugby', 'links' => [
             ['title' => 'Training Sessions', 'url' => route('touch-rugby.training-sessions')],
-            ['title' => 'Fixtures', 'url' => route('fixtures.touch.index')],
+            ['title' => 'Fixtures', 'url' => route('touch-rugby.fixtures.index')],
         ]],
         ['title' => 'Rugby Union', 'links' => [
             ['title' => 'Training Sessions', 'url' => route('rugby-union.training-sessions')],
-            ['title' => 'Fixtures', 'url' => route('fixtures.union.index')],
+            ['title' => 'Fixtures', 'url' => route('rugby-union.fixtures.index')],
         ]],
         ['title' => 'About Us', 'links' => [
             ['title' => 'About Us', 'url' => route('about-us')],

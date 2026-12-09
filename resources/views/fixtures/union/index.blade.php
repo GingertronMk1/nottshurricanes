@@ -5,7 +5,7 @@
     <div class="flex flex-col gap-2">
         @foreach ($fixtures as $fixture)
             <a
-                href="{{ route('fixtures.union.show', $fixture) }}"
+                href="{{ route('rugby-union.fixtures.show', $fixture) }}"
                 wire:navigate
                 class="group flex flex-col items-start gap-2 md:flex-row md:items-center"
             >

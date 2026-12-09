@@ -15,12 +15,15 @@ use Filament\Tables\Contracts\HasTable;
 use Filament\Tables\Table;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Number;
+use UnitEnum;
 
 class ManageFiles extends Page implements HasTable
 {
     use InteractsWithTable;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolderOpen;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Media';
 
     protected static ?string $navigationLabel = 'Files';
 
