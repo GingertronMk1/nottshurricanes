@@ -15,6 +15,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function (): void {
     $this->withoutVite();
+    $this->freezeTime();
     $this->actingAs(User::factory()->create());
 });
 
@@ -56,12 +57,12 @@ it('allows an admin to upload a new image when creating a committee member and d
 
     Storage::disk()->assertExists($member->image_path);
 
-    $expectedUrl = (new FileUploadService)->getPublicUrl($member->image_path);
+    $expectedUrl = Storage::temporaryUrl($member->image_path, now()->addDay());
 
     $this->get(route('committee'))
         ->assertOk()
         ->assertSee('Alex Smith')
-        ->assertSeeHtml('src="'.$expectedUrl.'"');
+        ->assertSeeHtml('src="'.e($expectedUrl).'"');
 });
 
 it('allows an admin to select an existing uploaded image and later clear it when editing a committee member', function (): void {
@@ -88,11 +89,11 @@ it('allows an admin to select an existing uploaded image and later clear it when
 
     expect($member->image_path)->toBe($existingPath);
 
-    $memberPhotoUrl = $fileUploadService->getPublicUrl($existingPath);
+    $memberPhotoUrl = Storage::temporaryUrl($existingPath, now()->addDay());
 
     $this->get(route('committee'))
         ->assertOk()
-        ->assertSeeHtml('src="'.$memberPhotoUrl.'"');
+        ->assertSeeHtml('src="'.e($memberPhotoUrl).'"');
 
     Livewire::test(EditCommitteeMember::class, ['record' => $member->id])
         ->fillForm([
@@ -107,7 +108,7 @@ it('allows an admin to select an existing uploaded image and later clear it when
 
     $this->get(route('committee'))
         ->assertOk()
-        ->assertDontSeeHtml('src="'.$memberPhotoUrl.'"')
+        ->assertDontSeeHtml('src="'.e($memberPhotoUrl).'"')
         ->assertSeeHtml('src="'.Vite::asset('resources/images/club_logo.jpg').'"');
 });
 

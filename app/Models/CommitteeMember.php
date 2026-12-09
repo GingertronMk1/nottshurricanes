@@ -60,10 +60,7 @@ class CommitteeMember extends Model
                 return null;
             }
 
-            return Storage::temporaryUrl(
-                $this->image_path,
-                now()->addMinutes(now()->addDay()),
-            );
+            return Storage::temporaryUrl($this->image_path, now()->addDay());
         });
     }
 }
