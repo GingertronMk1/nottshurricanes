@@ -101,9 +101,9 @@ enum PageImageSlot: string
         return match ($this) {
             self::ClubLogo => 'Nottinghamshire Hurricanes crest',
             self::HomeHero => 'Nottinghamshire Hurricanes playing rugby in Manchester',
-            self::HomeWhoAreWe => 'Ro in Manchester',
-            self::HomeSocialClub => 'Bas looking stern',
-            self::HomeCallToAction => 'Jack at the Nottinghamshire Hurricanes',
+            self::HomeWhoAreWe => 'Who we are',
+            self::HomeSocialClub => 'A social club',
+            self::HomeCallToAction => 'Join us!',
             self::AboutUsBanner => 'About the Nottinghamshire Hurricanes',
             self::CommitteeBanner => 'Nottinghamshire Hurricanes committee',
             self::ExternalLinksBanner => 'Nottinghamshire Hurricanes external links',
