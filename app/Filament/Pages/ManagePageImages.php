@@ -55,7 +55,7 @@ class ManagePageImages extends Page
                         'slot' => $slot->value,
                         'label' => $slot->label(),
                         'description' => $slot->description(),
-                        'preview_url' => $pageImage?->file()?->previewUrl(),
+                        'preview_url' => $pageImageService->previewUrl($slot),
                         'alt' => $pageImageService->alt($slot),
                         'is_custom' => $pageImage !== null,
                     ];

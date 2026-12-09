@@ -4,8 +4,8 @@ namespace App\Services;
 
 use App\Enums\PageImageSlot;
 use App\Models\PageImage;
-use App\Support\StoredFile;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 
 class PageImageService
 {
@@ -46,19 +46,31 @@ class PageImageService
     }
 
     /**
-     * Resolve the stored file for a specific page image slot.
-     */
-    public function file(PageImageSlot $slot): ?StoredFile
-    {
-        return $this->get($slot)?->file();
-    }
-
-    /**
      * Resolve the public URL for a specific page image slot.
      */
     public function url(PageImageSlot $slot): ?string
     {
-        return $this->file($slot)?->url();
+        $path = $this->get($slot)?->image_path;
+
+        if (! is_string($path) || $path === '') {
+            return null;
+        }
+
+        return Storage::url($path);
+    }
+
+    /**
+     * Resolve the admin preview URL for a specific page image slot.
+     */
+    public function previewUrl(PageImageSlot $slot): ?string
+    {
+        $path = $this->get($slot)?->image_path;
+
+        if (! is_string($path) || $path === '') {
+            return null;
+        }
+
+        return route('admin.files.show', ['path' => $path]);
     }
 
     /**
