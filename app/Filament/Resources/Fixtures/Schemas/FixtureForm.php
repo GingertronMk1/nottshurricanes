@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Fixtures\Schemas;
 
-use App\RugbyType;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Select;
@@ -17,7 +16,10 @@ class FixtureForm
             ->columns(3)
             ->components([
                 Select::make('type')
-                    ->options(RugbyType::prettyCases())
+                    ->options([
+                        'touch' => 'Touch',
+                        'union' => 'Union',
+                    ])
                     ->required(),
                 TextInput::make('opposition')
                     ->required(),

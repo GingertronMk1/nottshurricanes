@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Fixture;
-use App\RugbyType;
 use Illuminate\Database\Seeder;
 
 class FixtureSeeder extends Seeder
@@ -13,19 +12,21 @@ class FixtureSeeder extends Seeder
      */
     public function run(): void
     {
-        $seedFixtures = function (RugbyType $type): void {
+        $types = ['touch', 'union'];
+
+        $seedFixtures = function (string $type): void {
             Fixture::factory(50)->forRugbyType($type)->create();
         };
 
         if ($this->command === null) {
-            foreach (RugbyType::cases() as $type) {
+            foreach ($types as $type) {
                 $seedFixtures($type);
             }
 
             return;
         }
 
-        $this->command->withProgressBar(RugbyType::cases(), $seedFixtures);
+        $this->command->withProgressBar($types, $seedFixtures);
         $this->command->newLine();
     }
 }

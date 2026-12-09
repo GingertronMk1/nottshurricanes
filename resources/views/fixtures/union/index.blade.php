@@ -1,11 +1,11 @@
 @extends('layouts.app')
 @section('title', 'Index')
 @section('content')
-    <h2 class="mb-4">{{ ucfirst($type->value) }} fixtures</h2>
+    <h2 class="mb-4">Union fixtures</h2>
     <div class="flex flex-col gap-2">
         @foreach ($fixtures as $fixture)
             <a
-                href="{{ route('fixtures.show', [$type, $fixture]) }}"
+                href="{{ route('fixtures.union.show', $fixture) }}"
                 wire:navigate
                 class="group flex flex-col items-start gap-2 md:flex-row md:items-center"
             >
