@@ -24,5 +24,7 @@ Route::prefix('/rugby-union')->name('rugby-union.')->group(function () {
     Route::get('/training-sessions', fn () => view('training-sessions'))->name('training-sessions');
 });
 
-Route::get('/fixtures/{rugbyType}', [FixturesController::class, 'index'])->name('fixtures.index');
-Route::get('/fixtures/{rugbyType}/{fixture}', [FixturesController::class, 'show'])->name('fixtures.show');
+Route::get('/fixtures/touch', [FixturesController::class, 'touchIndex'])->name('fixtures.touch.index');
+Route::get('/fixtures/touch/{fixture}', [FixturesController::class, 'touchShow'])->name('fixtures.touch.show');
+Route::get('/fixtures/union', [FixturesController::class, 'unionIndex'])->name('fixtures.union.index');
+Route::get('/fixtures/union/{fixture}', [FixturesController::class, 'unionShow'])->name('fixtures.union.show');

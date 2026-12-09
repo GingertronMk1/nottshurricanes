@@ -3,7 +3,6 @@
 namespace Database\Factories;
 
 use App\Models\Fixture;
-use App\RugbyType;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +17,7 @@ class FixtureFactory extends Factory
      */
     public function definition(): array
     {
-        $types = RugbyType::cases();
+        $types = ['touch', 'union'];
         $type = $types[array_rand($types)];
         $start = $this->faker->dateTimeBetween(now()->subMonth(), now()->addMonth());
         $hasHappened = $start < now();
@@ -43,7 +42,7 @@ class FixtureFactory extends Factory
         ];
     }
 
-    public function forRugbyType(RugbyType $type): static
+    public function forRugbyType(string $type): static
     {
         return $this->state(function (array $attributes) use ($type) {
             return ['type' => $type,
@@ -53,12 +52,12 @@ class FixtureFactory extends Factory
         });
     }
 
-    private function getReasonableScoreForTypeOfRugby(RugbyType $type): int
+    private function getReasonableScoreForTypeOfRugby(string $type): int
     {
         switch ($type) {
-            case RugbyType::TOUCH:
+            case 'touch':
                 return $this->faker->numberBetween(1, 10);
-            case RugbyType::UNION:
+            case 'union':
                 $tries = $this->faker->numberBetween(0, 5);
                 $conversions = $this->faker->numberBetween(0, $tries);
 

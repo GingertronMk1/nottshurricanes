@@ -4,7 +4,6 @@ use App\Models\BlogPost;
 use App\Models\CommitteeMember;
 use App\Models\Fixture;
 use App\Models\PageContent;
-use App\RugbyType;
 
 beforeEach(function () {
     $this->withoutVite();
@@ -32,11 +31,15 @@ test('external links are shared with the page', function () {
 });
 
 test('fixtures are filtered by rugby type and shown individually', function () {
-    $fixture = Fixture::factory()->create(['type' => RugbyType::TOUCH, 'opposition' => 'Touch opponents']);
-    Fixture::factory()->create(['type' => RugbyType::UNION, 'opposition' => 'Union opponents']);
+    $touchFixture = Fixture::factory()->create(['type' => 'touch', 'opposition' => 'Touch opponents']);
+    $unionFixture = Fixture::factory()->create(['type' => 'union', 'opposition' => 'Union opponents']);
 
-    $this->get(route('fixtures.index', RugbyType::TOUCH))->assertOk()->assertSee('Touch opponents')->assertDontSee('Union opponents');
-    $this->get(route('fixtures.show', [RugbyType::TOUCH, $fixture]))->assertOk()->assertSee('Touch opponents');
+    $this->get(route('fixtures.touch.index'))->assertOk()->assertSee('Touch opponents')->assertDontSee('Union opponents');
+    $this->get(route('fixtures.touch.show', $touchFixture))->assertOk()->assertSee('Touch opponents')->assertSee('Tapping off at');
+
+    $this->get(route('fixtures.union.index'))->assertOk()->assertSee('Union opponents')->assertDontSee('Touch opponents');
+    $this->get(route('fixtures.union.show', $unionFixture))->assertOk()->assertSee('Union opponents')->assertSee('Kicking off at');
+
     $this->get('/fixtures/invalid')->assertNotFound();
 });
 

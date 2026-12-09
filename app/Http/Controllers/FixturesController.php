@@ -3,33 +3,41 @@
 namespace App\Http\Controllers;
 
 use App\Models\Fixture;
-use App\RugbyType;
 use Illuminate\View\View;
 
 class FixturesController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index(RugbyType $rugbyType): View
+    public function touchIndex(): View
     {
-        return view('fixtures.index', [
-            'type' => $rugbyType,
-            'fixtures' => Fixture::query()
-                ->where('type', $rugbyType->value)
-                ->orderByDesc('fixtures.start')
-                ->paginate(10),
+        return $this->indexForType('touch');
+    }
+
+    public function touchShow(Fixture $fixture): View
+    {
+        return view('fixtures.touch.show', [
+            'fixture' => $fixture,
         ]);
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(RugbyType $rugbyType, Fixture $fixture): View
+    public function unionIndex(): View
     {
-        return view('fixtures.show', [
-            'type' => $rugbyType,
+        return $this->indexForType('union');
+    }
+
+    public function unionShow(Fixture $fixture): View
+    {
+        return view('fixtures.union.show', [
             'fixture' => $fixture,
+        ]);
+    }
+
+    private function indexForType(string $type): View
+    {
+        return view("fixtures.{$type}.index", [
+            'fixtures' => Fixture::query()
+                ->where('type', $type)
+                ->orderByDesc('fixtures.start')
+                ->paginate(10),
         ]);
     }
 }

@@ -1,6 +1,5 @@
 <?php
 
-use App\RugbyType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('fixtures', function (Blueprint $table) {
             $table->id();
-            $table->enum('type', RugbyType::cases())->index();
+            $table->enum('type', ['touch', 'union'])->index();
             $table->string('opposition');
             $table->string('location');
             $table->dateTime('start');

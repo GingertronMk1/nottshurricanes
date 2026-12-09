@@ -4,7 +4,7 @@
     <div class="flex flex-col gap-2">
         <h2 class="text-4xl">vs {{ $fixture->opposition }}</h2>
         <p>
-            {{ $type === \App\RugbyType::TOUCH ? 'Tapping' : 'Kicking' }} off at
+            Kicking off at
             <time
                 datetime="{{ $fixture->start->toISOString() }}"
                 data-local-datetime
