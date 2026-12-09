@@ -18,6 +18,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function (): void {
     $this->withoutVite();
+    $this->freezeTime();
     $this->actingAs(User::factory()->create());
 });
 
@@ -67,11 +68,11 @@ it('allows an admin to upload a new image and custom alt text for a page slot', 
 
     Storage::disk()->assertExists($record->image_path);
 
-    $expectedUrl = (new FileUploadService)->getPublicUrl($record->image_path);
+    $expectedUrl = Storage::temporaryUrl($record->image_path, now()->addDay());
 
     $this->get(route('home'))
         ->assertOk()
-        ->assertSeeHtml('src="'.$expectedUrl.'"')
+        ->assertSeeHtml('src="'.e($expectedUrl).'"')
         ->assertSeeHtml('alt="Hurricanes team huddle before kick-off"');
 });
 
@@ -117,11 +118,11 @@ it('allows an admin to assign an existing uploaded image to a page slot', functi
         ->assertHasNoActionErrors()
         ->assertNotified();
 
-    $expectedUrl = $fileUploadService->getPublicUrl($existingPath);
+    $expectedUrl = Storage::temporaryUrl($existingPath, now()->addDay());
 
     $this->get(route('about-us'))
         ->assertOk()
-        ->assertSeeHtml('src="'.$expectedUrl.'"')
+        ->assertSeeHtml('src="'.e($expectedUrl).'"')
         ->assertSeeHtml('alt="Hurricanes training pitch"');
 });
 
@@ -158,11 +159,11 @@ it('allows an admin to reset a slot to default without deleting the uploaded fil
 
     app(PageImageService::class)->update(PageImageSlot::AboutUsBanner, $path, 'Custom banner alt');
 
-    $expectedUrl = $fileUploadService->getPublicUrl($path);
+    $expectedUrl = Storage::temporaryUrl($path, now()->addDay());
 
     $this->get(route('about-us'))
         ->assertOk()
-        ->assertSeeHtml('src="'.$expectedUrl.'"');
+        ->assertSeeHtml('src="'.e($expectedUrl).'"');
 
     Livewire::test(ManagePageImages::class)
         ->callAction(TestAction::make('resetImage')->arguments(['slot' => PageImageSlot::AboutUsBanner->value]))
@@ -174,7 +175,7 @@ it('allows an admin to reset a slot to default without deleting the uploaded fil
 
     $this->get(route('about-us'))
         ->assertOk()
-        ->assertDontSeeHtml('src="'.$expectedUrl.'"');
+        ->assertDontSeeHtml('src="'.e($expectedUrl).'"');
 });
 
 it('renders custom images across all currently specified public pages', function (PageImageSlot $slot, string $routeName): void {
@@ -185,11 +186,11 @@ it('renders custom images across all currently specified public pages', function
 
     app(PageImageService::class)->update($slot, $path, "Custom alt for {$slot->name}");
 
-    $expectedUrl = $fileUploadService->getPublicUrl($path);
+    $expectedUrl = Storage::temporaryUrl($path, now()->addDay());
 
     $this->get(route($routeName))
         ->assertOk()
-        ->assertSeeHtml('src="'.$expectedUrl.'"');
+        ->assertSeeHtml('src="'.e($expectedUrl).'"');
 })->with([
     'home hero' => [PageImageSlot::HomeHero, 'home'],
     'home who are we' => [PageImageSlot::HomeWhoAreWe, 'home'],
@@ -224,5 +225,5 @@ it('hydrates cached page images safely when using a serialized cache store', fun
         ->and($second)->toBeInstanceOf(PageImage::class)
         ->and($second?->image_path)->toBe($path)
         ->and($second?->alt_text)->toBe('Cached hero alt')
-        ->and($service->url(PageImageSlot::HomeHero))->toBe($fileUploadService->getPublicUrl($path));
+        ->and($service->url(PageImageSlot::HomeHero))->toBe(Storage::temporaryUrl($path, now()->addDay()));
 });
