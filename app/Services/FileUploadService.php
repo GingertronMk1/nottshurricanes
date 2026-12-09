@@ -64,6 +64,47 @@ class FileUploadService
     }
 
     /**
+     * Get the public URL for a stored file.
+     */
+    public function getPublicUrl(string $path, string $disk = 'public'): string
+    {
+        return Storage::disk($disk)->url($path);
+    }
+
+    /**
+     * List all uploaded files on the given disk with metadata and public URLs.
+     *
+     * @return array<string, array{path: string, filename: string, type: string, url: string, size: int, last_modified: int}>
+     */
+    public function listFiles(string $disk = 'public'): array
+    {
+        $filesystem = Storage::disk($disk);
+
+        $files = [];
+
+        foreach ($filesystem->allFiles() as $path) {
+            $filename = basename($path);
+
+            if (str_starts_with($filename, '.')) {
+                continue;
+            }
+
+            $files[md5($path)] = [
+                'path' => $path,
+                'filename' => $filename,
+                'type' => str_starts_with($path, 'photos/') ? 'photo' : 'document',
+                'url' => $filesystem->url($path),
+                'size' => $filesystem->size($path),
+                'last_modified' => $filesystem->lastModified($path),
+            ];
+        }
+
+        uasort($files, static fn (array $a, array $b): int => $b['last_modified'] <=> $a['last_modified']);
+
+        return $files;
+    }
+
+    /**
      * Validate and store an uploaded file on the given disk.
      *
      * @param  list<string>  $allowedMimeTypes

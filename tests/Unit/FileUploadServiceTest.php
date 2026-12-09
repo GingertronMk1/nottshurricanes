@@ -61,3 +61,19 @@ it('deletes an uploaded file from storage', function (): void {
     expect($service->delete($path))->toBeTrue();
     Storage::disk('public')->assertMissing($path);
 });
+
+it('lists uploaded files with metadata and public urls', function (): void {
+    Storage::fake('public');
+
+    $service = new FileUploadService;
+    $docPath = $service->uploadDocument(UploadedFile::fake()->create('guide.pdf', 50, 'application/pdf'));
+    $photoPath = $service->uploadPhoto(UploadedFile::fake()->image('hero.jpg'));
+
+    $files = $service->listFiles();
+
+    expect($files)->toHaveCount(2)
+        ->and($files[md5($docPath)]['type'])->toBe('document')
+        ->and($files[md5($docPath)]['url'])->toBe($service->getPublicUrl($docPath))
+        ->and($files[md5($photoPath)]['type'])->toBe('photo')
+        ->and($files[md5($photoPath)]['url'])->toBe($service->getPublicUrl($photoPath));
+});
