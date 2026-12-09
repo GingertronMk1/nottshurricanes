@@ -56,7 +56,7 @@ class PageImageService
             return null;
         }
 
-        return Storage::url($path);
+        return Storage::temporaryUrl($path, now()->addDay());
     }
 
     /**
