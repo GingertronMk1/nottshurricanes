@@ -13,7 +13,7 @@ class TrainingPageContent extends PageContentPage
 
     protected static ?string $navigationLabel = 'Training';
 
-    protected static ?string $title = 'Training Content';
+    protected static ?string $title = 'Training';
 
     protected static ?string $slug = 'page-content/training';
 

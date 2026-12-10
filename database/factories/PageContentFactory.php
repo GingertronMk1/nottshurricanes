@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Enums\PageContentSlot;
+use App\Enums\PageSlot;
 use App\Models\PageContent;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -19,7 +19,7 @@ class PageContentFactory extends Factory
     public function definition(): array
     {
         return [
-            'slot' => $this->faker->unique()->randomElement(PageContentSlot::cases()),
+            'slot' => $this->faker->unique()->randomElement(PageSlot::contentCases()),
             'content' => $this->faker->paragraphs(2, true),
         ];
     }

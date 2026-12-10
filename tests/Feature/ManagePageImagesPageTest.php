@@ -1,9 +1,15 @@
 <?php
 
-use App\Enums\PageImageSlot;
+use App\Enums\PageSlot;
 use App\Filament\Pages\ImageGallery;
 use App\Filament\Pages\ManageFiles;
-use App\Filament\Pages\ManagePageImages;
+use App\Filament\Pages\PageContent\AboutUsPageContent;
+use App\Filament\Pages\PageContent\BlogPageContent;
+use App\Filament\Pages\PageContent\CommitteePageContent;
+use App\Filament\Pages\PageContent\ExternalLinksPageContent;
+use App\Filament\Pages\PageContent\FixturesPageContent;
+use App\Filament\Pages\PageContent\HomePageContent;
+use App\Filament\Pages\PageContent\TrainingPageContent;
 use App\Models\PageImage;
 use App\Models\User;
 use App\Services\FileUploadService;
@@ -22,25 +28,35 @@ beforeEach(function (): void {
     $this->actingAs(User::factory()->create());
 });
 
-it('renders the page images admin page for an authenticated administrator and redirects guests', function (): void {
+it('renders page images on their corresponding page content admin views and redirects guests', function (
+    string $pageClass,
+    PageSlot $expectedSlot,
+    PageSlot $otherPageSlot,
+): void {
     Storage::fake();
 
-    $this->get(ManagePageImages::getUrl())
+    $this->get($pageClass::getUrl())
         ->assertOk()
         ->assertDontSee('Club Logo')
-        ->assertSee('Home Page')
-        ->assertSee('Page Banners')
-        ->assertSee(PageImageSlot::HomeHero->label())
-        ->assertSee(PageImageSlot::AboutUsBanner->label());
+        ->assertSee($expectedSlot->section())
+        ->assertSee($expectedSlot->imageLabel())
+        ->assertDontSee($otherPageSlot->imageLabel());
 
     auth()->logout();
 
-    $this->get(ManagePageImages::getUrl())->assertRedirect();
-});
+    $this->get($pageClass::getUrl())->assertRedirect();
+})->with([
+    'home page' => [HomePageContent::class, PageSlot::HomeHero, PageSlot::AboutUsBanner],
+    'about us' => [AboutUsPageContent::class, PageSlot::AboutUsBanner, PageSlot::HomeHero],
+    'training' => [TrainingPageContent::class, PageSlot::TouchTrainingBanner, PageSlot::HomeHero],
+    'fixtures' => [FixturesPageContent::class, PageSlot::TouchFixturesBanner, PageSlot::HomeHero],
+    'committee' => [CommitteePageContent::class, PageSlot::CommitteeBanner, PageSlot::HomeHero],
+    'external links' => [ExternalLinksPageContent::class, PageSlot::ExternalLinksBanner, PageSlot::HomeHero],
+    'blog' => [BlogPageContent::class, PageSlot::BlogBanner, PageSlot::HomeHero],
+]);
 
-it('groups page images under the Media navigation group', function (): void {
-    expect(ManagePageImages::getNavigationGroup())->toBe('Media')
-        ->and(ImageGallery::getNavigationGroup())->toBe('Media')
+it('keeps image gallery and file management under the Media navigation group', function (): void {
+    expect(ImageGallery::getNavigationGroup())->toBe('Media')
         ->and(ManageFiles::getNavigationGroup())->toBe('Media');
 });
 
@@ -49,9 +65,9 @@ it('allows an admin to upload a new image and custom alt text for a page slot', 
 
     $photo = UploadedFile::fake()->image('new-hero.jpg');
 
-    Livewire::test(ManagePageImages::class)
+    Livewire::test(HomePageContent::class)
         ->callAction(
-            TestAction::make('changeImage')->arguments(['slot' => PageImageSlot::HomeHero->value]),
+            TestAction::make('changeImage')->arguments(['slot' => PageSlot::HomeHero->value]),
             data: [
                 'uploaded_image' => $photo,
                 'alt_text' => 'Hurricanes team huddle before kick-off',
@@ -60,7 +76,7 @@ it('allows an admin to upload a new image and custom alt text for a page slot', 
         ->assertHasNoActionErrors()
         ->assertNotified();
 
-    $record = PageImage::query()->where('slot', PageImageSlot::HomeHero->value)->first();
+    $record = PageImage::query()->where('slot', PageSlot::HomeHero->value)->first();
 
     expect($record)->not->toBeNull()
         ->and($record->image_path)->toStartWith('photos/')
@@ -76,6 +92,31 @@ it('allows an admin to upload a new image and custom alt text for a page slot', 
         ->assertSeeHtml('alt="Hurricanes team huddle before kick-off"');
 });
 
+it('ignores attempts to edit or reset an image slot belonging to a different page', function (): void {
+    Storage::fake();
+
+    $fileUploadService = new FileUploadService;
+    $existingPath = $fileUploadService->uploadPhoto(UploadedFile::fake()->image('club-banner.jpg'));
+
+    Livewire::test(HomePageContent::class)
+        ->callAction(
+            TestAction::make('changeImage')->arguments(['slot' => PageSlot::AboutUsBanner->value]),
+            data: [
+                'existing_image' => $existingPath,
+                'alt_text' => 'Should not be saved from Home page',
+            ],
+        );
+
+    expect(PageImage::query()->count())->toBe(0);
+
+    app(PageImageService::class)->update(PageSlot::AboutUsBanner, $existingPath, 'About Us banner');
+
+    Livewire::test(HomePageContent::class)
+        ->callAction(TestAction::make('resetImage')->arguments(['slot' => PageSlot::AboutUsBanner->value]));
+
+    expect(PageImage::query()->where('slot', PageSlot::AboutUsBanner->value)->exists())->toBeTrue();
+});
+
 it('renders visual image previews for all uploaded images when opening the change image modal', function (): void {
     Storage::fake();
 
@@ -87,9 +128,9 @@ it('renders visual image previews for all uploaded images when opening the chang
     $firstPreview = route('admin.files.show', ['path' => $firstPath]);
     $secondPreview = route('admin.files.show', ['path' => $secondPath]);
 
-    $component = Livewire::test(ManagePageImages::class)
-        ->mountAction(TestAction::make('changeImage')->arguments(['slot' => PageImageSlot::HomeHero->value]))
-        ->assertActionMounted(TestAction::make('changeImage')->arguments(['slot' => PageImageSlot::HomeHero->value]));
+    $component = Livewire::test(HomePageContent::class)
+        ->mountAction(TestAction::make('changeImage')->arguments(['slot' => PageSlot::HomeHero->value]))
+        ->assertActionMounted(TestAction::make('changeImage')->arguments(['slot' => PageSlot::HomeHero->value]));
 
     $modalHtml = implode('', $component->effects['partials'] ?? []);
 
@@ -107,9 +148,9 @@ it('allows an admin to assign an existing uploaded image to a page slot', functi
     $fileUploadService = new FileUploadService;
     $existingPath = $fileUploadService->uploadPhoto(UploadedFile::fake()->image('club-banner.jpg'));
 
-    Livewire::test(ManagePageImages::class)
+    Livewire::test(AboutUsPageContent::class)
         ->callAction(
-            TestAction::make('changeImage')->arguments(['slot' => PageImageSlot::AboutUsBanner->value]),
+            TestAction::make('changeImage')->arguments(['slot' => PageSlot::AboutUsBanner->value]),
             data: [
                 'existing_image' => $existingPath,
                 'alt_text' => 'Hurricanes training pitch',
@@ -129,9 +170,9 @@ it('allows an admin to assign an existing uploaded image to a page slot', functi
 it('rejects a non-existent existing_image path and warns when nothing is provided', function (): void {
     Storage::fake();
 
-    Livewire::test(ManagePageImages::class)
+    Livewire::test(HomePageContent::class)
         ->callAction(
-            TestAction::make('changeImage')->arguments(['slot' => PageImageSlot::HomeHero->value]),
+            TestAction::make('changeImage')->arguments(['slot' => PageSlot::HomeHero->value]),
             data: [
                 'existing_image' => 'photos/does-not-exist.jpg',
             ],
@@ -139,9 +180,9 @@ it('rejects a non-existent existing_image path and warns when nothing is provide
 
     expect(PageImage::query()->count())->toBe(0);
 
-    Livewire::test(ManagePageImages::class)
+    Livewire::test(HomePageContent::class)
         ->callAction(
-            TestAction::make('changeImage')->arguments(['slot' => PageImageSlot::HomeHero->value]),
+            TestAction::make('changeImage')->arguments(['slot' => PageSlot::HomeHero->value]),
             data: [
                 'existing_image' => null,
                 'alt_text' => '',
@@ -157,7 +198,7 @@ it('allows an admin to reset a slot to default without deleting the uploaded fil
     $fileUploadService = new FileUploadService;
     $path = $fileUploadService->uploadPhoto(UploadedFile::fake()->image('about-banner.jpg'));
 
-    app(PageImageService::class)->update(PageImageSlot::AboutUsBanner, $path, 'Custom banner alt');
+    app(PageImageService::class)->update(PageSlot::AboutUsBanner, $path, 'Custom banner alt');
 
     $expectedUrl = Storage::temporaryUrl($path, now()->addDay());
 
@@ -165,12 +206,12 @@ it('allows an admin to reset a slot to default without deleting the uploaded fil
         ->assertOk()
         ->assertSeeHtml('src="'.e($expectedUrl).'"');
 
-    Livewire::test(ManagePageImages::class)
-        ->callAction(TestAction::make('resetImage')->arguments(['slot' => PageImageSlot::AboutUsBanner->value]))
+    Livewire::test(AboutUsPageContent::class)
+        ->callAction(TestAction::make('resetImage')->arguments(['slot' => PageSlot::AboutUsBanner->value]))
         ->assertHasNoActionErrors()
         ->assertNotified();
 
-    expect(PageImage::query()->where('slot', PageImageSlot::AboutUsBanner->value)->exists())->toBeFalse();
+    expect(PageImage::query()->where('slot', PageSlot::AboutUsBanner->value)->exists())->toBeFalse();
     Storage::disk()->assertExists($path);
 
     $this->get(route('about-us'))
@@ -178,7 +219,7 @@ it('allows an admin to reset a slot to default without deleting the uploaded fil
         ->assertDontSeeHtml('src="'.e($expectedUrl).'"');
 });
 
-it('renders custom images across all currently specified public pages', function (PageImageSlot $slot, string $routeName): void {
+it('renders custom images across all currently specified public pages', function (PageSlot $slot, string $routeName): void {
     Storage::fake();
 
     $fileUploadService = new FileUploadService;
@@ -192,18 +233,18 @@ it('renders custom images across all currently specified public pages', function
         ->assertOk()
         ->assertSeeHtml('src="'.e($expectedUrl).'"');
 })->with([
-    'home hero' => [PageImageSlot::HomeHero, 'home'],
-    'home who are we' => [PageImageSlot::HomeWhoAreWe, 'home'],
-    'home social club' => [PageImageSlot::HomeSocialClub, 'home'],
-    'home call to action' => [PageImageSlot::HomeCallToAction, 'home'],
-    'about us banner' => [PageImageSlot::AboutUsBanner, 'about-us'],
-    'committee banner' => [PageImageSlot::CommitteeBanner, 'committee'],
-    'external links banner' => [PageImageSlot::ExternalLinksBanner, 'external-links'],
-    'blog banner' => [PageImageSlot::BlogBanner, 'blog.index'],
-    'touch training banner' => [PageImageSlot::TouchTrainingBanner, 'touch-rugby.training-sessions'],
-    'touch fixtures banner' => [PageImageSlot::TouchFixturesBanner, 'touch-rugby.fixtures.index'],
-    'union training banner' => [PageImageSlot::UnionTrainingBanner, 'rugby-union.training-sessions'],
-    'union fixtures banner' => [PageImageSlot::UnionFixturesBanner, 'rugby-union.fixtures.index'],
+    'home hero' => [PageSlot::HomeHero, 'home'],
+    'home who are we' => [PageSlot::HomeWhoAreWe, 'home'],
+    'home social club' => [PageSlot::HomeSocialClub, 'home'],
+    'home call to action' => [PageSlot::HomeCallToAction, 'home'],
+    'about us banner' => [PageSlot::AboutUsBanner, 'about-us'],
+    'committee banner' => [PageSlot::CommitteeBanner, 'committee'],
+    'external links banner' => [PageSlot::ExternalLinksBanner, 'external-links'],
+    'blog banner' => [PageSlot::BlogBanner, 'blog.index'],
+    'touch training banner' => [PageSlot::TouchTrainingBanner, 'touch-rugby.training-sessions'],
+    'touch fixtures banner' => [PageSlot::TouchFixturesBanner, 'touch-rugby.fixtures.index'],
+    'union training banner' => [PageSlot::UnionTrainingBanner, 'rugby-union.training-sessions'],
+    'union fixtures banner' => [PageSlot::UnionFixturesBanner, 'rugby-union.fixtures.index'],
 ]);
 
 it('hydrates cached page images safely when using a serialized cache store', function (): void {
@@ -215,17 +256,17 @@ it('hydrates cached page images safely when using a serialized cache store', fun
     $path = $fileUploadService->uploadPhoto(UploadedFile::fake()->image('cached-hero.jpg'));
 
     $service = app(PageImageService::class);
-    $service->update(PageImageSlot::HomeHero, $path, 'Cached hero alt');
+    $service->update(PageSlot::HomeHero, $path, 'Cached hero alt');
 
     // First call populates the serialized database cache; second call reads and unserializes it.
-    $first = $service->get(PageImageSlot::HomeHero);
-    $second = $service->get(PageImageSlot::HomeHero);
+    $first = $service->get(PageSlot::HomeHero);
+    $second = $service->get(PageSlot::HomeHero);
 
     expect($first)->toBeInstanceOf(PageImage::class)
         ->and($second)->toBeInstanceOf(PageImage::class)
         ->and($second?->image_path)->toBe($path)
         ->and($second?->alt_text)->toBe('Cached hero alt')
-        ->and($service->url(PageImageSlot::HomeHero))->toBe(Storage::temporaryUrl($path, now()->addDay()));
+        ->and($service->url(PageSlot::HomeHero))->toBe(Storage::temporaryUrl($path, now()->addDay()));
 });
 
 it('falls back to a base64-encoded transparent png when a page image slot has no image set', function (): void {
@@ -233,7 +274,7 @@ it('falls back to a base64-encoded transparent png when a page image slot has no
 
     $service = app(PageImageService::class);
 
-    expect($service->url(PageImageSlot::HomeHero))->toBe(PageImageService::PLACEHOLDER_IMAGE);
+    expect($service->url(PageSlot::HomeHero))->toBe(PageImageService::PLACEHOLDER_IMAGE);
 
     $this->get(route('home'))
         ->assertOk()

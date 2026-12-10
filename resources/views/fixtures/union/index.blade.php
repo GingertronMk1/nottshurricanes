@@ -4,7 +4,7 @@
     <x-page-banner
         title="Rugby Union Fixtures"
         subtitle="Upcoming matches and results for the Nottinghamshire Hurricanes union squad."
-        :banner-slot="\App\Enums\PageImageSlot::UnionFixturesBanner"
+        :banner-slot="\App\Enums\PageSlot::UnionFixturesBanner"
     >
         <div class="flex flex-wrap gap-2">
             <a

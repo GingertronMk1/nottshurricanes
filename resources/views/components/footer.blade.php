@@ -17,7 +17,7 @@
                     </span>
                 </a>
                 <x-markdown
-                    :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::FooterAbout)"
+                    :markdown="$pageContents->markdown(\App\Enums\PageSlot::FooterAbout)"
                     class="max-w-md text-sm leading-6 text-neutral-400"
                 />
                 <div class="text-sm text-neutral-400">

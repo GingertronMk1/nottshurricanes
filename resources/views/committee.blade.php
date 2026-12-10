@@ -4,12 +4,12 @@
     <x-page-banner
         title="Our Committee"
         subtitle="The volunteers who run the Nottinghamshire Hurricanes on and off the pitch."
-        :banner-slot="\App\Enums\PageImageSlot::CommitteeBanner"
+        :banner-slot="\App\Enums\PageSlot::CommitteeBanner"
     />
 
     <section class="mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
         <div class="mb-8 max-w-3xl text-neutral-700 dark:text-neutral-300">
-            <x-markdown :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::CommitteeIntro)" />
+            <x-markdown :markdown="$pageContents->markdown(\App\Enums\PageSlot::CommitteeIntro)" />
         </div>
 
         @if ($committee_members->isEmpty())

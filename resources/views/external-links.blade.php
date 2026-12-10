@@ -4,12 +4,12 @@
     <x-page-banner
         title="External Links"
         subtitle="Official club shop and social media channels for the Nottinghamshire Hurricanes."
-        :banner-slot="\App\Enums\PageImageSlot::ExternalLinksBanner"
+        :banner-slot="\App\Enums\PageSlot::ExternalLinksBanner"
     />
 
     <section class="mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
         <div class="mb-8 max-w-3xl text-neutral-700 dark:text-neutral-300">
-            <x-markdown :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::ExternalLinksIntro)" />
+            <x-markdown :markdown="$pageContents->markdown(\App\Enums\PageSlot::ExternalLinksIntro)" />
         </div>
 
         @if (empty($links))

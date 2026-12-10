@@ -13,7 +13,7 @@ class AboutUsPageContent extends PageContentPage
 
     protected static ?string $navigationLabel = 'About Us';
 
-    protected static ?string $title = 'About Us Content';
+    protected static ?string $title = 'About Us';
 
     protected static ?string $slug = 'page-content/about-us';
 

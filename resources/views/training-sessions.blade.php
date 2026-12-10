@@ -8,7 +8,7 @@
     <x-page-banner
         :title="$pageTitle"
         subtitle="Open to players of all abilities, genders, and sexualities aged 18 and over. Your first month is free."
-        :banner-slot="$isTouch ? \App\Enums\PageImageSlot::TouchTrainingBanner : \App\Enums\PageImageSlot::UnionTrainingBanner"
+        :banner-slot="$isTouch ? \App\Enums\PageSlot::TouchTrainingBanner : \App\Enums\PageSlot::UnionTrainingBanner"
     >
         <div class="flex flex-wrap gap-2">
             <a
@@ -34,7 +34,7 @@
 
     <section class="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="max-w-3xl text-neutral-700 dark:text-neutral-300">
-            <x-markdown :markdown="$pageContents->markdown($isTouch ? \App\Enums\PageContentSlot::TouchTraining : \App\Enums\PageContentSlot::UnionTraining)" />
+            <x-markdown :markdown="$pageContents->markdown($isTouch ? \App\Enums\PageSlot::TouchTraining : \App\Enums\PageSlot::UnionTraining)" />
         </div>
     </section>
 

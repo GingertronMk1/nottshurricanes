@@ -3,7 +3,7 @@
         <div class="space-y-4 lg:col-span-5">
             <h2 class="text-4xl text-neutral-950 dark:text-white">Where do we train?</h2>
             <x-markdown
-                :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::WhereDoWeTrain)"
+                :markdown="$pageContents->markdown(\App\Enums\PageSlot::WhereDoWeTrain)"
                 class="text-base text-neutral-700 dark:text-neutral-300"
             />
         </div>

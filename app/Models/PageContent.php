@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Enums\PageContentSlot;
+use App\Enums\PageSlot;
 use App\Services\PageContentService;
 use Database\Factories\PageContentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * @property PageContentSlot $slot
+ * @property PageSlot $slot
  * @property string $content
  */
 #[Fillable([
@@ -39,7 +39,7 @@ class PageContent extends Model
     protected function casts(): array
     {
         return [
-            'slot' => PageContentSlot::class,
+            'slot' => PageSlot::class,
         ];
     }
 }

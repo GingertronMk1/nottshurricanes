@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Enums\PageContentSlot;
+use App\Enums\PageSlot;
 use App\Models\PageContent;
 use Illuminate\Database\Seeder;
 
@@ -13,7 +13,7 @@ class PageContentSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach (PageContentSlot::cases() as $slot) {
+        foreach (PageSlot::contentCases() as $slot) {
             PageContent::query()->firstOrCreate(
                 ['slot' => $slot->value],
                 ['content' => $slot->defaultContent()],

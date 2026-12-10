@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Enums\PageImageSlot;
+use App\Enums\PageSlot;
 use App\Services\PageImageService;
 use Database\Factories\PageImageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * @property PageImageSlot $slot
+ * @property PageSlot $slot
  * @property ?string $image_path
  * @property ?string $alt_text
  */
@@ -41,7 +41,7 @@ class PageImage extends Model
     protected function casts(): array
     {
         return [
-            'slot' => PageImageSlot::class,
+            'slot' => PageSlot::class,
         ];
     }
 }

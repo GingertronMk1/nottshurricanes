@@ -9,11 +9,11 @@ class ExternalLinksPageContent extends PageContentPage
 {
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLink;
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 6;
 
     protected static ?string $navigationLabel = 'External Links';
 
-    protected static ?string $title = 'External Links Content';
+    protected static ?string $title = 'External Links';
 
     protected static ?string $slug = 'page-content/external-links';
 

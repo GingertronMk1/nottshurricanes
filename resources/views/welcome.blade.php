@@ -4,8 +4,8 @@
     {{-- Full-bleed photographic club hero --}}
     <section class="bg-hurricanes-black relative overflow-hidden text-white">
         <img
-            src="{{ $pageImages->url(\App\Enums\PageImageSlot::HomeHero) }}"
-            alt="{{ $pageImages->alt(\App\Enums\PageImageSlot::HomeHero) }}"
+            src="{{ $pageImages->url(\App\Enums\PageSlot::HomeHero) }}"
+            alt="{{ $pageImages->alt(\App\Enums\PageSlot::HomeHero) }}"
             class="absolute inset-0 h-full w-full object-cover object-center opacity-40"
         />
         <div class="absolute inset-0 bg-black/55" aria-hidden="true"></div>
@@ -13,7 +13,7 @@
             <div class="border-hurricanes-purple max-w-2xl border-l-4 pl-6">
                 <h1 class="text-5xl leading-none text-white sm:text-6xl lg:text-7xl">Nottinghamshire Hurricanes</h1>
                 <x-markdown
-                    :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::HomeHero)"
+                    :markdown="$pageContents->markdown(\App\Enums\PageSlot::HomeHero)"
                     class="mt-5 text-lg text-neutral-200 sm:text-xl"
                 />
                 <div class="mt-8 flex flex-wrap gap-3">
@@ -117,7 +117,7 @@
             <div class="space-y-4 lg:col-span-6">
                 <h2 class="text-4xl text-neutral-950 sm:text-5xl dark:text-white">Who are we?</h2>
                 <x-markdown
-                    :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::HomeWhoAreWe)"
+                    :markdown="$pageContents->markdown(\App\Enums\PageSlot::HomeWhoAreWe)"
                     class="text-base text-neutral-700 dark:text-neutral-300"
                 />
                 <div class="pt-2">
@@ -132,8 +132,8 @@
             </div>
             <div class="lg:col-span-6">
                 <img
-                    src="{{ $pageImages->url(\App\Enums\PageImageSlot::HomeWhoAreWe) }}"
-                    alt="{{ $pageImages->alt(\App\Enums\PageImageSlot::HomeWhoAreWe) }}"
+                    src="{{ $pageImages->url(\App\Enums\PageSlot::HomeWhoAreWe) }}"
+                    alt="{{ $pageImages->alt(\App\Enums\PageSlot::HomeWhoAreWe) }}"
                     class="aspect-4/3 w-full object-cover"
                 />
             </div>
@@ -145,15 +145,15 @@
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-20">
             <div class="order-2 lg:order-1 lg:col-span-6">
                 <img
-                    src="{{ $pageImages->url(\App\Enums\PageImageSlot::HomeSocialClub) }}"
-                    alt="{{ $pageImages->alt(\App\Enums\PageImageSlot::HomeSocialClub) }}"
+                    src="{{ $pageImages->url(\App\Enums\PageSlot::HomeSocialClub) }}"
+                    alt="{{ $pageImages->alt(\App\Enums\PageSlot::HomeSocialClub) }}"
                     class="aspect-4/3 w-full object-cover"
                 />
             </div>
             <div class="border-hurricanes-purple order-1 space-y-4 border-l-4 pl-6 lg:order-2 lg:col-span-6">
                 <h2 class="text-4xl text-white sm:text-5xl">We're a social club!</h2>
                 <x-markdown
-                    :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::HomeSocialClub)"
+                    :markdown="$pageContents->markdown(\App\Enums\PageSlot::HomeSocialClub)"
                     class="text-base text-neutral-300"
                 />
                 <div class="pt-2">
@@ -242,7 +242,7 @@
             <div class="space-y-4 lg:col-span-6">
                 <h2 class="text-4xl text-neutral-950 sm:text-5xl dark:text-white">So what are you waiting for?</h2>
                 <x-markdown
-                    :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::HomeCallToAction)"
+                    :markdown="$pageContents->markdown(\App\Enums\PageSlot::HomeCallToAction)"
                     class="text-base text-neutral-700 dark:text-neutral-300"
                 />
                 <div class="flex flex-wrap gap-3 pt-2">
@@ -264,8 +264,8 @@
             </div>
             <div class="lg:col-span-6">
                 <img
-                    src="{{ $pageImages->url(\App\Enums\PageImageSlot::HomeCallToAction) }}"
-                    alt="{{ $pageImages->alt(\App\Enums\PageImageSlot::HomeCallToAction) }}"
+                    src="{{ $pageImages->url(\App\Enums\PageSlot::HomeCallToAction) }}"
+                    alt="{{ $pageImages->alt(\App\Enums\PageSlot::HomeCallToAction) }}"
                     class="aspect-4/3 w-full object-cover"
                 />
             </div>

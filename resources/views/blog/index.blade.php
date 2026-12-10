@@ -4,7 +4,7 @@
     <x-page-banner
         title="Club News"
         subtitle="Match reports, club announcements, and updates from the Nottinghamshire Hurricanes."
-        :banner-slot="\App\Enums\PageImageSlot::BlogBanner"
+        :banner-slot="\App\Enums\PageSlot::BlogBanner"
     />
 
     <section class="mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6 lg:px-8">

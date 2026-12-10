@@ -13,7 +13,7 @@ class HomePageContent extends PageContentPage
 
     protected static ?string $navigationLabel = 'Home Page';
 
-    protected static ?string $title = 'Home Page Content';
+    protected static ?string $title = 'Home Page';
 
     protected static ?string $slug = 'page-content/home';
 

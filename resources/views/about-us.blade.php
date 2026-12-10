@@ -4,7 +4,7 @@
     <x-page-banner
         title="About Us"
         subtitle="Nottinghamshire's first and only LGBTQ+ inclusive rugby club. Established 2019."
-        :banner-slot="\App\Enums\PageImageSlot::AboutUsBanner"
+        :banner-slot="\App\Enums\PageSlot::AboutUsBanner"
     />
 
     <section class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -12,7 +12,7 @@
             <div class="space-y-5 lg:col-span-7">
                 <h2 class="text-4xl text-neutral-950 dark:text-white">Inclusive rugby in Nottinghamshire</h2>
                 <x-markdown
-                    :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::AboutUsIntro)"
+                    :markdown="$pageContents->markdown(\App\Enums\PageSlot::AboutUsIntro)"
                     class="text-base text-neutral-700 dark:text-neutral-300"
                 />
                 <div class="flex flex-wrap gap-3 pt-2">
@@ -33,21 +33,21 @@
                 <div class="py-4">
                     <h3 class="text-2xl text-neutral-950 dark:text-white">Touch Rugby</h3>
                     <x-markdown
-                        :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::AboutUsTouchRugby)"
+                        :markdown="$pageContents->markdown(\App\Enums\PageSlot::AboutUsTouchRugby)"
                         class="mt-1 text-sm leading-6 text-neutral-600 dark:text-neutral-400"
                     />
                 </div>
                 <div class="py-4">
                     <h3 class="text-2xl text-neutral-950 dark:text-white">Rugby Union</h3>
                     <x-markdown
-                        :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::AboutUsRugbyUnion)"
+                        :markdown="$pageContents->markdown(\App\Enums\PageSlot::AboutUsRugbyUnion)"
                         class="mt-1 text-sm leading-6 text-neutral-600 dark:text-neutral-400"
                     />
                 </div>
                 <div class="py-4">
                     <h3 class="text-2xl text-neutral-950 dark:text-white">Social Calendar</h3>
                     <x-markdown
-                        :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::AboutUsSocialCalendar)"
+                        :markdown="$pageContents->markdown(\App\Enums\PageSlot::AboutUsSocialCalendar)"
                         class="mt-1 text-sm leading-6 text-neutral-600 dark:text-neutral-400"
                     />
                 </div>

@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Enums\PageContentSlot;
+use App\Enums\PageSlot;
 use App\Models\PageContent;
 use Illuminate\Support\Facades\Cache;
 
@@ -11,7 +11,7 @@ class PageContentService
     /**
      * Retrieve the configured PageContent record for a specific slot.
      */
-    public function get(PageContentSlot $slot): ?PageContent
+    public function get(PageSlot $slot): ?PageContent
     {
         /** @var ?array{content: string} $data */
         $data = Cache::rememberForever(
@@ -45,7 +45,7 @@ class PageContentService
     /**
      * Resolve the Markdown content for a specific slot, falling back to its default copy.
      */
-    public function markdown(PageContentSlot $slot): string
+    public function markdown(PageSlot $slot): string
     {
         $content = $this->get($slot)?->content;
 
@@ -59,7 +59,7 @@ class PageContentService
     /**
      * Determine whether the slot currently has custom copy differing from its default.
      */
-    public function isCustom(PageContentSlot $slot): bool
+    public function isCustom(PageSlot $slot): bool
     {
         $content = $this->get($slot)?->content;
 
@@ -73,7 +73,7 @@ class PageContentService
     /**
      * Save or update a page content slot override.
      */
-    public function update(PageContentSlot $slot, string $content): PageContent
+    public function update(PageSlot $slot, string $content): PageContent
     {
         $pageContent = PageContent::query()->updateOrCreate(
             ['slot' => $slot->value],
@@ -88,7 +88,7 @@ class PageContentService
     /**
      * Remove any custom override for a page content slot, restoring the default copy.
      */
-    public function reset(PageContentSlot $slot): void
+    public function reset(PageSlot $slot): void
     {
         PageContent::query()->where('slot', $slot->value)->delete();
 
@@ -98,12 +98,12 @@ class PageContentService
     /**
      * Clear the cached PageContent record for a specific slot.
      */
-    public function clearCache(PageContentSlot $slot): void
+    public function clearCache(PageSlot $slot): void
     {
         Cache::forget($this->cacheKey($slot));
     }
 
-    protected function cacheKey(PageContentSlot $slot): string
+    protected function cacheKey(PageSlot $slot): string
     {
         return "page_content_slot.{$slot->value}";
     }

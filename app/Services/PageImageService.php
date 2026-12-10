@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Enums\PageImageSlot;
+use App\Enums\PageSlot;
 use App\Models\PageImage;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
@@ -14,7 +14,7 @@ class PageImageService
     /**
      * Retrieve the configured PageImage record for a specific slot.
      */
-    public function get(PageImageSlot $slot): ?PageImage
+    public function get(PageSlot $slot): ?PageImage
     {
         /** @var ?array{image_path: ?string, alt_text: ?string} $data */
         $data = Cache::rememberForever(
@@ -50,7 +50,7 @@ class PageImageService
     /**
      * Resolve the public URL for a specific page image slot, falling back to a transparent PNG placeholder.
      */
-    public function url(PageImageSlot $slot): string
+    public function url(PageSlot $slot): string
     {
         $path = $this->get($slot)?->image_path;
 
@@ -64,7 +64,7 @@ class PageImageService
     /**
      * Resolve the admin preview URL for a specific page image slot.
      */
-    public function previewUrl(PageImageSlot $slot): ?string
+    public function previewUrl(PageSlot $slot): ?string
     {
         $path = $this->get($slot)?->image_path;
 
@@ -78,7 +78,7 @@ class PageImageService
     /**
      * Resolve the alt text for a specific page image slot, falling back to its default.
      */
-    public function alt(PageImageSlot $slot): string
+    public function alt(PageSlot $slot): string
     {
         $altText = $this->get($slot)?->alt_text;
 
@@ -92,7 +92,7 @@ class PageImageService
     /**
      * Save or update a page image slot override.
      */
-    public function update(PageImageSlot $slot, ?string $imagePath, ?string $altText = null): PageImage
+    public function update(PageSlot $slot, ?string $imagePath, ?string $altText = null): PageImage
     {
         $normalizedPath = $imagePath !== null && trim($imagePath) !== '' ? trim($imagePath) : null;
         $normalizedAlt = $altText !== null && trim($altText) !== '' ? trim($altText) : null;
@@ -113,7 +113,7 @@ class PageImageService
     /**
      * Remove any custom override for a page image slot.
      */
-    public function reset(PageImageSlot $slot): void
+    public function reset(PageSlot $slot): void
     {
         PageImage::query()->where('slot', $slot->value)->delete();
 
@@ -123,12 +123,12 @@ class PageImageService
     /**
      * Clear the cached PageImage record for a specific slot.
      */
-    public function clearCache(PageImageSlot $slot): void
+    public function clearCache(PageSlot $slot): void
     {
         Cache::forget($this->cacheKey($slot));
     }
 
-    protected function cacheKey(PageImageSlot $slot): string
+    protected function cacheKey(PageSlot $slot): string
     {
         return "page_image_slot.{$slot->value}";
     }
