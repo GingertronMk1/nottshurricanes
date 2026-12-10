@@ -16,10 +16,10 @@
                         Nottinghamshire Hurricanes
                     </span>
                 </a>
-                <p class="max-w-md text-sm leading-6 text-neutral-400">
-                    Nottingham's first and only LGBTQ+ inclusive rugby club. Welcoming players of all abilities,
-                    genders, and sexualities for touch rugby and rugby union.
-                </p>
+                <x-markdown
+                    :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::FooterAbout)"
+                    class="max-w-md text-sm leading-6 text-neutral-400"
+                />
                 <div class="text-sm text-neutral-400">
                     <p class="font-semibold text-white">Home Ground</p>
                     <p>Nottingham Casuals RFC, Canal Side, Beeston, Nottingham, NG9 1NG</p>

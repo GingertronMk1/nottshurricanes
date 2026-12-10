@@ -12,10 +12,10 @@
         <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8 lg:py-36">
             <div class="border-hurricanes-purple max-w-2xl border-l-4 pl-6">
                 <h1 class="text-5xl leading-none text-white sm:text-6xl lg:text-7xl">Nottinghamshire Hurricanes</h1>
-                <p class="mt-5 text-lg leading-7 text-neutral-200 sm:text-xl">
-                    Nottingham's first and only LGBTQ+ inclusive rugby club. Touch rugby and rugby union for players of
-                    all abilities, genders, and sexualities.
-                </p>
+                <x-markdown
+                    :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::HomeHero)"
+                    class="mt-5 text-lg text-neutral-200 sm:text-xl"
+                />
                 <div class="mt-8 flex flex-wrap gap-3">
                     <a
                         href="{{ route('touch-rugby.training-sessions') }}"
@@ -116,14 +116,10 @@
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-20">
             <div class="space-y-4 lg:col-span-6">
                 <h2 class="text-4xl text-neutral-950 sm:text-5xl dark:text-white">Who are we?</h2>
-                <p class="text-base leading-7 text-neutral-700 dark:text-neutral-300">
-                    We are the Nottinghamshire Hurricanes, Nottingham's first and only LGBTQ+ inclusive rugby club. We
-                    compete in the IGR North league in touch rugby, as well as training for rugby union.
-                </p>
-                <p class="text-base leading-7 text-neutral-700 dark:text-neutral-300">
-                    We welcome players of all abilities, genders, and sexualities for both touch and contact rugby. So
-                    long as you're over 18, the risk assessments are a bugger otherwise.
-                </p>
+                <x-markdown
+                    :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::HomeWhoAreWe)"
+                    class="text-base text-neutral-700 dark:text-neutral-300"
+                />
                 <div class="pt-2">
                     <a
                         href="{{ route('about-us') }}"
@@ -156,11 +152,10 @@
             </div>
             <div class="border-hurricanes-purple order-1 space-y-4 border-l-4 pl-6 lg:order-2 lg:col-span-6">
                 <h2 class="text-4xl text-white sm:text-5xl">We're a social club!</h2>
-                <p class="text-base leading-7 text-neutral-300">
-                    Rugby is only one small part of what we do at the Hurricanes. Whether it is post-tournament socials,
-                    board game cafe trips, or joint socials with other LGBTQIA+ groups in Nottingham, there's always
-                    something to do that doesn't involve funny-shaped balls!
-                </p>
+                <x-markdown
+                    :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::HomeSocialClub)"
+                    class="text-base text-neutral-300"
+                />
                 <div class="pt-2">
                     <a
                         href="{{ route('committee') }}"
@@ -246,11 +241,10 @@
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-20">
             <div class="space-y-4 lg:col-span-6">
                 <h2 class="text-4xl text-neutral-950 sm:text-5xl dark:text-white">So what are you waiting for?</h2>
-                <p class="text-base leading-7 text-neutral-700 dark:text-neutral-300">
-                    The first month is on the house, there's no experience required, and we have a range of players from
-                    all walks of life. So come on down to one of our training sessions, or get in touch with us via our
-                    social media channels to find out more!
-                </p>
+                <x-markdown
+                    :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::HomeCallToAction)"
+                    class="text-base text-neutral-700 dark:text-neutral-300"
+                />
                 <div class="flex flex-wrap gap-3 pt-2">
                     <a
                         href="{{ route('rugby-union.training-sessions') }}"

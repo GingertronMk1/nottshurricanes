@@ -2,14 +2,10 @@
     <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-8">
         <div class="space-y-4 lg:col-span-5">
             <h2 class="text-4xl text-neutral-950 dark:text-white">Where do we train?</h2>
-            <p class="text-base leading-7 text-neutral-700 dark:text-neutral-300">
-                We train at Nottingham Casuals in Beeston. Players of all experience levels are welcome, and your first
-                month is free.
-            </p>
-            <div class="border-hurricanes-purple border-l-4 pl-4 text-sm leading-6 text-neutral-800 dark:text-neutral-200">
-                <p class="font-semibold text-neutral-950 dark:text-white">Nottingham Casuals Rugby Club</p>
-                <p>Canal Side, Beeston, Nottingham, NG9 1NG</p>
-            </div>
+            <x-markdown
+                :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::WhereDoWeTrain)"
+                class="text-base text-neutral-700 dark:text-neutral-300"
+            />
         </div>
         <div class="lg:col-span-7">
             <iframe
