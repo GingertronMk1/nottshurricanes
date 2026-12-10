@@ -38,7 +38,7 @@ h6 {
 }
 
 .markdown-renderer {
-    @apply space-y-4 leading-relaxed;
+    @apply space-y-4 leading-7;
 
     h1 {
         @apply mt-8 text-4xl;
@@ -54,10 +54,6 @@ h6 {
 
     h4 {
         @apply mt-4 text-xl;
-    }
-
-    p {
-        @apply text-base leading-7;
     }
 
     ul {

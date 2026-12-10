@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             CommitteeMemberSeeder::class,
             BlogPostSeeder::class,
             FixtureSeeder::class,
+            PageContentSeeder::class,
         ]);
     }
 }

@@ -8,6 +8,10 @@
     />
 
     <section class="mx-auto w-full max-w-7xl flex-1 px-4 py-12 sm:px-6 lg:px-8">
+        <div class="mb-8 max-w-3xl text-neutral-700 dark:text-neutral-300">
+            <x-markdown :markdown="$pageContents->markdown(\App\Enums\PageContentSlot::ExternalLinksIntro)" />
+        </div>
+
         @if (empty($links))
             <p class="text-base text-neutral-600 dark:text-neutral-400">No external links are currently listed.</p>
         @else
