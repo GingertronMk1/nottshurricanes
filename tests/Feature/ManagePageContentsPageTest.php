@@ -1,7 +1,12 @@
 <?php
 
 use App\Enums\PageContentSlot;
-use App\Filament\Pages\ManagePageContents;
+use App\Filament\Pages\PageContent\AboutUsPageContent;
+use App\Filament\Pages\PageContent\CommitteePageContent;
+use App\Filament\Pages\PageContent\ExternalLinksPageContent;
+use App\Filament\Pages\PageContent\FooterPageContent;
+use App\Filament\Pages\PageContent\HomePageContent;
+use App\Filament\Pages\PageContent\TrainingPageContent;
 use App\Models\PageContent;
 use App\Models\User;
 use App\Services\PageContentService;
@@ -17,23 +22,39 @@ beforeEach(function (): void {
     $this->actingAs(User::factory()->create());
 });
 
-it('renders the page content admin page for an authenticated administrator and redirects guests', function (): void {
-    $this->get(ManagePageContents::getUrl())
+it('groups all page content admin pages under the Page Content navigation group', function (): void {
+    expect(HomePageContent::getNavigationGroup())->toBe('Page Content')
+        ->and(AboutUsPageContent::getNavigationGroup())->toBe('Page Content')
+        ->and(TrainingPageContent::getNavigationGroup())->toBe('Page Content')
+        ->and(CommitteePageContent::getNavigationGroup())->toBe('Page Content')
+        ->and(ExternalLinksPageContent::getNavigationGroup())->toBe('Page Content')
+        ->and(FooterPageContent::getNavigationGroup())->toBe('Page Content');
+});
+
+it('renders each page content admin page with only its own slots and redirects guests', function (
+    string $pageClass,
+    PageContentSlot $expectedSlot,
+    PageContentSlot $otherPageSlot,
+): void {
+    $this->get($pageClass::getUrl())
         ->assertOk()
-        ->assertSee('Home Page')
-        ->assertSee('About Us')
-        ->assertSee('Training')
-        ->assertSee('Other & Shared')
-        ->assertSee(PageContentSlot::HomeHero->label())
-        ->assertSee(PageContentSlot::TouchTraining->label());
+        ->assertSee($expectedSlot->label())
+        ->assertDontSee($otherPageSlot->label());
 
     auth()->logout();
 
-    $this->get(ManagePageContents::getUrl())->assertRedirect();
-});
+    $this->get($pageClass::getUrl())->assertRedirect();
+})->with([
+    'home page' => [HomePageContent::class, PageContentSlot::HomeHero, PageContentSlot::AboutUsIntro],
+    'about us' => [AboutUsPageContent::class, PageContentSlot::AboutUsIntro, PageContentSlot::HomeHero],
+    'training' => [TrainingPageContent::class, PageContentSlot::TouchTraining, PageContentSlot::HomeHero],
+    'committee' => [CommitteePageContent::class, PageContentSlot::CommitteeIntro, PageContentSlot::HomeHero],
+    'external links' => [ExternalLinksPageContent::class, PageContentSlot::ExternalLinksIntro, PageContentSlot::HomeHero],
+    'footer' => [FooterPageContent::class, PageContentSlot::FooterAbout, PageContentSlot::HomeHero],
+]);
 
 it('allows an admin to edit a content slot with markdown and renders it safely on the public page', function (): void {
-    Livewire::test(ManagePageContents::class)
+    Livewire::test(HomePageContent::class)
         ->callAction(
             TestAction::make('editContent')->arguments(['slot' => PageContentSlot::HomeWhoAreWe->value]),
             data: [
@@ -55,8 +76,20 @@ it('allows an admin to edit a content slot with markdown and renders it safely o
         ->assertDontSeeHtml("<script>alert('xss')</script>");
 });
 
+it('ignores attempts to edit a slot belonging to a different page', function (): void {
+    Livewire::test(HomePageContent::class)
+        ->callAction(
+            TestAction::make('editContent')->arguments(['slot' => PageContentSlot::AboutUsIntro->value]),
+            data: [
+                'content' => 'Should not be saved from Home page.',
+            ],
+        );
+
+    expect(PageContent::query()->count())->toBe(0);
+});
+
 it('validates that content is required when editing a slot', function (): void {
-    Livewire::test(ManagePageContents::class)
+    Livewire::test(HomePageContent::class)
         ->callAction(
             TestAction::make('editContent')->arguments(['slot' => PageContentSlot::HomeHero->value]),
             data: [
@@ -78,7 +111,7 @@ it('allows an admin to reset a customized slot back to its default copy', functi
         ->assertOk()
         ->assertSeeHtml('<strong>About Us</strong>');
 
-    Livewire::test(ManagePageContents::class)
+    Livewire::test(AboutUsPageContent::class)
         ->callAction(TestAction::make('resetContent')->arguments(['slot' => PageContentSlot::AboutUsIntro->value]))
         ->assertHasNoActionErrors()
         ->assertNotified();

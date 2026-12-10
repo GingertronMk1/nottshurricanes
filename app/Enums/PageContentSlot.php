@@ -56,9 +56,9 @@ enum PageContentSlot: string
             self::TouchTraining,
             self::UnionTraining,
             self::WhereDoWeTrain => 'Training',
-            self::ExternalLinksIntro,
-            self::CommitteeIntro,
-            self::FooterAbout => 'Other & Shared',
+            self::CommitteeIntro => 'Our Committee',
+            self::ExternalLinksIntro => 'External Links',
+            self::FooterAbout => 'Footer',
         };
     }
 
@@ -121,6 +121,19 @@ MARKDOWN,
             self::CommitteeIntro => 'Meet the volunteers who keep the Nottinghamshire Hurricanes running on and off the pitch.',
             self::FooterAbout => "Nottingham's first and only LGBTQ+ inclusive rugby club. Welcoming players of all abilities, genders, and sexualities for touch rugby and rugby union.",
         };
+    }
+
+    /**
+     * Retrieve all slots belonging to a given group in display order.
+     *
+     * @return list<self>
+     */
+    public static function forGroup(string $group): array
+    {
+        return array_values(array_filter(
+            self::cases(),
+            static fn (self $slot): bool => $slot->group() === $group,
+        ));
     }
 
     /**

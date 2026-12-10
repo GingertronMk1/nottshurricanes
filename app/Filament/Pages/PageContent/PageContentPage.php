@@ -1,10 +1,9 @@
 <?php
 
-namespace App\Filament\Pages;
+namespace App\Filament\Pages\PageContent;
 
 use App\Enums\PageContentSlot;
 use App\Services\PageContentService;
-use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\MarkdownEditor;
 use Filament\Notifications\Notification;
@@ -12,55 +11,47 @@ use Filament\Pages\Page;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Str;
+use UnitEnum;
 
-class ManagePageContents extends Page
+abstract class PageContentPage extends Page
 {
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
-
-    protected static ?string $navigationLabel = 'Page Content';
-
-    protected static ?string $title = 'Page Content';
-
-    protected static ?string $slug = 'page-content';
+    protected static string|UnitEnum|null $navigationGroup = 'Page Content';
 
     protected string $view = 'filament.pages.manage-page-contents';
 
+    abstract protected function contentGroup(): string;
+
     /**
-     * @return array<string, list<array{
+     * @return list<array{
      *     slot: string,
      *     label: string,
      *     description: string,
      *     preview: string,
      *     is_custom: bool,
-     * }>>
+     * }>
      */
-    public function getGroupedSlots(): array
+    public function getContentSlots(): array
     {
         $pageContentService = app(PageContentService::class);
-        $grouped = [];
 
-        foreach (PageContentSlot::grouped() as $group => $slots) {
-            $grouped[$group] = array_map(
-                static function (PageContentSlot $slot) use ($pageContentService): array {
-                    $markdown = $pageContentService->markdown($slot);
-                    $preview = Str::of(strip_tags(Str::markdown($markdown, [
-                        'html_input' => 'strip',
-                        'allow_unsafe_links' => false,
-                    ])))->squish()->limit(180)->toString();
+        return array_map(
+            static function (PageContentSlot $slot) use ($pageContentService): array {
+                $markdown = $pageContentService->markdown($slot);
+                $preview = Str::of(strip_tags(Str::markdown($markdown, [
+                    'html_input' => 'strip',
+                    'allow_unsafe_links' => false,
+                ])))->squish()->limit(220)->toString();
 
-                    return [
-                        'slot' => $slot->value,
-                        'label' => $slot->label(),
-                        'description' => $slot->description(),
-                        'preview' => $preview,
-                        'is_custom' => $pageContentService->isCustom($slot),
-                    ];
-                },
-                $slots,
-            );
-        }
-
-        return $grouped;
+                return [
+                    'slot' => $slot->value,
+                    'label' => $slot->label(),
+                    'description' => $slot->description(),
+                    'preview' => $preview,
+                    'is_custom' => $pageContentService->isCustom($slot),
+                ];
+            },
+            PageContentSlot::forGroup($this->contentGroup()),
+        );
     }
 
     public function editContentAction(): Action
@@ -164,6 +155,12 @@ class ManagePageContents extends Page
             return null;
         }
 
-        return PageContentSlot::tryFrom($slotValue);
+        $slot = PageContentSlot::tryFrom($slotValue);
+
+        if ($slot === null || $slot->group() !== $this->contentGroup()) {
+            return null;
+        }
+
+        return $slot;
     }
 }
