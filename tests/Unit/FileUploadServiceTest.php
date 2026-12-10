@@ -7,8 +7,8 @@ use Tests\TestCase;
 
 uses(TestCase::class);
 
-it('uploads a valid document to the public disk', function (): void {
-    Storage::fake('public');
+it('uploads a valid document to the default disk', function (): void {
+    Storage::fake();
 
     $service = new FileUploadService;
     $file = UploadedFile::fake()->create('policy.pdf', 100, 'application/pdf');
@@ -16,11 +16,11 @@ it('uploads a valid document to the public disk', function (): void {
     $path = $service->uploadDocument($file);
 
     expect($path)->toStartWith('documents/');
-    Storage::disk('public')->assertExists($path);
+    Storage::disk()->assertExists($path);
 });
 
-it('uploads a valid photo to the public disk', function (): void {
-    Storage::fake('public');
+it('uploads a valid photo to the default disk', function (): void {
+    Storage::fake();
 
     $service = new FileUploadService;
     $file = UploadedFile::fake()->image('team.jpg');
@@ -28,11 +28,11 @@ it('uploads a valid photo to the public disk', function (): void {
     $path = $service->uploadPhoto($file);
 
     expect($path)->toStartWith('photos/');
-    Storage::disk('public')->assertExists($path);
+    Storage::disk()->assertExists($path);
 });
 
 it('rejects an unsupported document mime type', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $service = new FileUploadService;
     $file = UploadedFile::fake()->image('photo.png');
@@ -42,7 +42,7 @@ it('rejects an unsupported document mime type', function (): void {
 });
 
 it('rejects an unsupported photo mime type', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $service = new FileUploadService;
     $file = UploadedFile::fake()->create('notes.pdf', 50, 'application/pdf');
@@ -52,18 +52,18 @@ it('rejects an unsupported photo mime type', function (): void {
 });
 
 it('deletes an uploaded file from storage', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $service = new FileUploadService;
     $file = UploadedFile::fake()->image('avatar.png');
     $path = $service->uploadPhoto($file);
 
     expect($service->delete($path))->toBeTrue();
-    Storage::disk('public')->assertMissing($path);
+    Storage::disk()->assertMissing($path);
 });
 
 it('lists uploaded files with metadata and public urls', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $service = new FileUploadService;
     $docPath = $service->uploadDocument(UploadedFile::fake()->create('guide.pdf', 50, 'application/pdf'));
@@ -79,7 +79,7 @@ it('lists uploaded files with metadata and public urls', function (): void {
 });
 
 it('lists only image files with listImages', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $service = new FileUploadService;
     $service->uploadDocument(UploadedFile::fake()->create('guide.pdf', 50, 'application/pdf'));
@@ -89,4 +89,17 @@ it('lists only image files with listImages', function (): void {
 
     expect($images)->toHaveCount(1)
         ->and($images)->toHaveKey(md5($photoPath));
+});
+
+it('ignores livewire temporary files when listing files', function (): void {
+    Storage::fake();
+
+    $service = new FileUploadService;
+    $photoPath = $service->uploadPhoto(UploadedFile::fake()->image('hero.png'));
+    Storage::disk()->put('livewire-tmp/temp-upload.bin', 'temporary');
+
+    $files = $service->listFiles();
+
+    expect($files)->toHaveCount(1)
+        ->and($files)->toHaveKey(md5($photoPath));
 });

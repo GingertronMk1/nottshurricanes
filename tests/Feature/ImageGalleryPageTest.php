@@ -17,7 +17,7 @@ beforeEach(function (): void {
 });
 
 it('renders the image gallery page for an authenticated administrator', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $this->get(ImageGallery::getUrl())
         ->assertOk()
@@ -25,7 +25,7 @@ it('renders the image gallery page for an authenticated administrator', function
 });
 
 it('displays previews and copy url buttons only for uploaded images', function (): void {
-    Storage::fake('public');
+    Storage::fake();
 
     $service = new FileUploadService;
     $photoPath = $service->uploadPhoto(UploadedFile::fake()->image('match-day.jpg'));

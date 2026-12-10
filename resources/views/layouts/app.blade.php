@@ -10,18 +10,20 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
     <title>
-        @hasSection('title') @yield('title')- @endif
-        {{ config('app.name', 'Laravel') }}
+        @hasSection('title')
+            @yield('title')
+            |
+        @endif
+        {{ config('app.name', 'Nottinghamshire Hurricanes') }}
     </title>
 </head>
-<body class="font-sans antialiased">
-    <div id="app" class="flex h-full flex-col">
+<body class="font-hurricanes-body dark:bg-hurricanes-black bg-white text-neutral-950 antialiased dark:text-neutral-100">
+    <div id="app" class="flex min-h-screen flex-col">
         @include('components.header')
-        <div class="bg-hurricanes-purple font-hurricanes-body flex flex-1 flex-row justify-center">
-            <main class="container flex flex-col items-stretch bg-white p-2 text-black dark:bg-black dark:text-white">
-                @yield('content')
-            </main>
-        </div>
+        <main class="flex flex-1 flex-col">
+            @yield('content')
+        </main>
+        @include('components.footer')
     </div>
     @livewireScripts
 </body>

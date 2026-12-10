@@ -14,6 +14,10 @@
 
 @theme {
     --color-hurricanes-purple: rgb(176 88 112);
+    --color-hurricanes-purple-dark: rgb(140 62 84);
+    --color-hurricanes-purple-light: rgb(204 126 147);
+    --color-hurricanes-black: rgb(12 12 14);
+    --color-hurricanes-surface: rgb(22 22 26);
     --font-hurricanes-header: ZingRustDemoBase, sans-serif;
     --font-hurricanes-body: Instrument Sans, sans-serif;
 }
@@ -21,42 +25,7 @@
 html,
 body,
 #app {
-    height: 100%;
-}
-
-h1 {
-    @apply text-4xl;
-}
-
-h2 {
-    @apply text-3xl;
-}
-
-h3 {
-    @apply text-2xl;
-}
-
-h4 {
-    @apply text-xl;
-}
-
-h5 {
-    @apply text-lg;
-}
-
-.markdown-renderer {
-    ul {
-        @apply list-disc;
-    }
-
-    ol {
-        @apply list-decimal;
-    }
-
-    ul,
-    ol {
-        @apply list-inside;
-    }
+    min-height: 100%;
 }
 
 h1,
@@ -65,7 +34,51 @@ h3,
 h4,
 h5,
 h6 {
-    @apply font-hurricanes-header;
+    @apply font-hurricanes-header tracking-wide;
+}
+
+.markdown-renderer {
+    @apply space-y-4 leading-7;
+
+    h1 {
+        @apply mt-8 text-4xl;
+    }
+
+    h2 {
+        @apply mt-8 text-3xl;
+    }
+
+    h3 {
+        @apply mt-6 text-2xl;
+    }
+
+    h4 {
+        @apply mt-4 text-xl;
+    }
+
+    ul {
+        @apply list-disc space-y-1.5 pl-6;
+    }
+
+    ol {
+        @apply list-decimal space-y-1.5 pl-6;
+    }
+
+    a {
+        @apply text-hurricanes-purple hover:text-hurricanes-purple-dark dark:text-hurricanes-purple-light underline underline-offset-4;
+    }
+
+    blockquote {
+        @apply border-hurricanes-purple border-l-4 pl-4 text-neutral-700 italic dark:text-neutral-300;
+    }
+
+    hr {
+        @apply my-6 border-neutral-200 dark:border-neutral-800;
+    }
+
+    img {
+        @apply my-6 w-full object-cover;
+    }
 }
 
 [x-cloak] {
