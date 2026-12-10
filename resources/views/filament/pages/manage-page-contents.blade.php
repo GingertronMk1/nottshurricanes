@@ -14,6 +14,11 @@
 
                     <p class="text-xs text-gray-500 dark:text-gray-400" style="margin: 0">{{ $slot['description'] }}</p>
 
+                    <hr
+                        class="border-gray-200 dark:border-white/10"
+                        style="margin: 0; border-width: 0; border-top-width: 1px; border-style: solid"
+                    />
+
                     <div
                         class="rounded-lg bg-gray-50 p-3 text-xs leading-relaxed text-gray-700 dark:bg-white/5 dark:text-gray-300"
                         style="flex-grow: 1"
